@@ -54,3 +54,23 @@
 @utility link-neon {
   @apply rounded font-semibold text-neon-cyan underline-offset-4 hover:underline;
 }
+
+/*
+ * Drag and drop do board (Angular CDK). O "preview" (card que segue o mouse) é
+ * colocado direto no <body>, por isso estes estilos são globais.
+ */
+.cdk-drag-preview {
+  @apply rotate-2 rounded-2xl shadow-[0_12px_32px_rgb(0_0_0/0.55)];
+}
+.cdk-drag-placeholder {
+  @apply opacity-30;
+}
+.cdk-drag-animating,
+.cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder) {
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+/* Colunas que aceitam o card ficam destacadas enquanto ele é arrastado */
+.board-dropzone.cdk-drop-list-receiving,
+.board-dropzone.cdk-drop-list-dragging {
+  @apply outline-2 outline-offset-4 outline-dashed outline-white/40;
+}
