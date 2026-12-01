@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { AppLayout } from './layouts/app-layout/app-layout';
 import { AuthLayout } from './layouts/auth-layout/auth-layout';
 import { Board } from './pages/board/board';
 import { CreateTeam } from './pages/create-team/create-team';
@@ -29,12 +30,22 @@ export const routes: Routes = [
     ],
   },
 
-  // App
-  { path: 'teams', component: Teams },
-  { path: 'teams/new', component: CreateTeam },
-  { path: 'teams/:teamId', component: Board },
-  { path: 'teams/:teamId/tasks/new', component: NewTask },
+  // App: todas dentro do AppLayout (cabeçalho com sino e "Sair")
+  {
+    path: '',
+    component: AppLayout,
+    children: [
+      { path: 'teams', component: Teams },
+      { path: 'teams/new', component: CreateTeam },
+      { path: 'teams/:teamId', component: Board },
+      { path: 'teams/:teamId/tasks/new', component: NewTask },
+    ],
+  },
 
-  // Qualquer outro caminho: página 404 (precisa ser a última)
-  { path: '**', component: NotFound },
+  // Qualquer outro caminho: página 404 com o visual das telas de autenticação (precisa ser a última)
+  {
+    path: '**',
+    component: AuthLayout,
+    children: [{ path: '', component: NotFound }],
+  },
 ];
