@@ -1,0 +1,32 @@
+<dialog
+  #dialog
+  class="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-3xl border-2 border-frame bg-panel p-6 text-white shadow-[0_0_40px_rgb(61_123_255/0.35)] backdrop:bg-night/80 backdrop:backdrop-blur-sm"
+  aria-labelledby="confirm-dialog-title"
+  aria-describedby="confirm-dialog-message"
+  (cancel)="onCancel($event)"
+>
+  <h2 id="confirm-dialog-title" class="text-lg font-semibold">{{ title() }}</h2>
+  <p id="confirm-dialog-message" class="mt-2 text-white/80">{{ message() }}</p>
+  <ng-content />
+
+  <div class="mt-6 flex flex-wrap justify-end gap-3">
+    <button
+      appButton
+      variant="text"
+      type="button"
+      [disabled]="loading()"
+      (click)="cancelled.emit()"
+    >
+      Cancelar
+    </button>
+    <button
+      appButton
+      variant="danger"
+      type="button"
+      [loading]="loading()"
+      (click)="confirmed.emit()"
+    >
+      {{ confirmLabel() }}
+    </button>
+  </div>
+</dialog>
