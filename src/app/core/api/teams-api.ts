@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { CreateTeamRequest, Team, TeamMember } from '../models/team.models';
 import { API_BASE_URL } from './api-config';
 
@@ -17,6 +17,14 @@ export class TeamsApi {
   /** Equipes em que o usuário logado é membro. */
   mine(): Observable<Team[]> {
     return this.http.get<Team[]>(`${this.base}/teams/mine`);
+  }
+
+  /**
+   * Busca uma equipe pelo id entre as minhas equipes. O contrato não tem GET /teams/{id},
+   * então filtramos /teams/mine. Retorna undefined se o usuário não for membro.
+   */
+  findMine(teamId: number): Observable<Team | undefined> {
+    return this.mine().pipe(map((teams) => teams.find((team) => team.id === teamId)));
   }
 
   /** Só membros da equipe podem ver (senão 403). */
