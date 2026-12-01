@@ -1,11 +1,11 @@
-<div class="relative min-h-svh overflow-hidden">
+<div class="relative flex min-h-svh flex-col overflow-hidden">
   <app-aurora-background />
 
-  <main class="relative z-10 flex min-h-svh items-center justify-center px-4 py-16">
+  <main class="relative z-10 flex flex-1 items-center justify-center px-4 py-12">
     <router-outlet />
   </main>
 
-  <footer class="absolute right-6 bottom-4 z-10 text-sm text-white/90">
+  <footer class="relative z-10 px-6 pb-4 text-center text-sm text-white/90 sm:text-right">
     Direitos autorais Deivid Beise {{ year }}
   </footer>
 </div>
