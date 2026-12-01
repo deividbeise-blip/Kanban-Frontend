@@ -1,1 +1,7 @@
+@if (auth.status() === 'loading') {
+  <!-- Enquanto a sessão é restaurada (refresh + /users/me) após abrir ou recarregar o app -->
+  <div class="fixed inset-0 z-50 grid place-items-center bg-night text-neon-cyan">
+    <app-spinner [size]="40" label="Carregando sua sessão..." />
+  </div>
+}
 <router-outlet />
