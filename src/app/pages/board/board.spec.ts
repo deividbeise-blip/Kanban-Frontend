@@ -1,3 +1,4 @@
+import { CdkDrag, CdkDragDrop, CdkDropList } from '@angular/cdk/drag-drop';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { signal } from '@angular/core';
@@ -6,7 +7,7 @@ import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/route
 import { of } from 'rxjs';
 import { settle } from '../../../testing/settle';
 import { AuthService } from '../../core/auth/auth.service';
-import { Task } from '../../core/models/task.models';
+import { Task, TaskStatus } from '../../core/models/task.models';
 import { Board } from './board';
 
 const TASKS: Task[] = [
@@ -70,5 +71,55 @@ describe('Board', () => {
     patch.flush({});
     await settle(fixture);
     backend.expectOne('/api/tasks/team/3').flush(TASKS);
+  });
+
+  describe('drag and drop', () => {
+    // Evento falso no formato que o CDK entrega ao soltar um card em outra coluna.
+    function dropEvent(task: Task, from: string, to: string) {
+      return {
+        item: { data: task },
+        previousContainer: { data: from },
+        container: { data: to },
+      } as unknown as CdkDragDrop<TaskStatus, TaskStatus, Task>;
+    }
+
+    it('moves the card right away and rolls back when the backend refuses', async () => {
+      setup(2);
+      const { fixture, el } = await render();
+      const columnOf = (id: number) =>
+        el
+          .querySelector(`[data-testid="task-card-${id}"]`)
+          ?.closest('[data-testid^="column-"]')
+          ?.getAttribute('data-testid');
+
+      fixture.componentInstance['onDrop'](dropEvent(TASKS[0], 'To do', 'Revision'));
+      await fixture.whenStable();
+      expect(columnOf(1)).toBe('column-revision');
+
+      backend
+        .expectOne('/api/tasks/1/status?status=Revision')
+        .flush({ message: 'Sem permissão.' }, { status: 403, statusText: 'Forbidden' });
+      await settle(fixture);
+      expect(columnOf(1)).toBe('column-todo');
+      expect(el.textContent).toContain('Sem permissão.');
+      backend.expectOne('/api/tasks/team/3').flush(TASKS);
+    });
+
+    it('ignores drops inside the same column', async () => {
+      setup(1);
+      const { fixture } = await render();
+      fixture.componentInstance['onDrop'](dropEvent(TASKS[0], 'To do', 'To do'));
+      backend.expectNone((req) => req.url.includes('/status'));
+    });
+
+    it('only lets the master drop into "Done"', async () => {
+      setup(2);
+      const { fixture } = await render();
+      const canDrop = fixture.componentInstance['canDropInto'];
+      const list = (data: TaskStatus) => ({ data }) as CdkDropList<TaskStatus>;
+
+      expect(canDrop({} as CdkDrag<Task>, list('Done'))).toBe(false);
+      expect(canDrop({} as CdkDrag<Task>, list('Revision'))).toBe(true);
+    });
   });
 });
