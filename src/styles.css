@@ -3,8 +3,10 @@
 /*
  * Tokens do design (Figma). Cada --color-x vira classes do Tailwind:
  * bg-x, text-x, border-x, ring-x... Ex.: --color-neon-pink -> bg-neon-pink.
+ * "static" garante que todas as variáveis existam em :root, mesmo sem classe usando,
+ * para o CSS dos componentes poder usar var(--color-x).
  */
-@theme {
+@theme static {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   /* Logo "Kanban": serif itálico em negrito */
   --font-logo: Georgia, 'Times New Roman', Times, serif;

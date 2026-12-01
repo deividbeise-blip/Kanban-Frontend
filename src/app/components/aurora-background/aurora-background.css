@@ -4,10 +4,11 @@
  * Tudo em CSS/SVG, sem imagens e sem JavaScript.
  */
 :host {
-  --night: #030307;
-  --purple: #6a04b8;
-  --pink: #ef74f8;
-  --cyan: #06ffff;
+  /* Tokens do tema (src/styles.css) */
+  --night: var(--color-night);
+  --purple: var(--color-glass-purple);
+  --pink: var(--color-neon-pink);
+  --cyan: var(--color-neon-cyan);
 
   position: absolute;
   inset: 0;
