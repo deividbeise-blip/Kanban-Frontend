@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard, guestGuard } from './core/auth/auth.guards';
 import { AppLayout } from './layouts/app-layout/app-layout';
 import { AuthLayout } from './layouts/auth-layout/auth-layout';
 import { Board } from './pages/board/board';
@@ -21,19 +22,28 @@ export const routes: Routes = [
     path: '',
     component: AuthLayout,
     children: [
-      { path: 'login', component: Login },
-      { path: 'register', component: Register },
-      { path: 'verify-2fa', component: VerifyTwoFactor },
-      { path: 'forgot-password', component: ForgotPassword },
-      // Precisa bater com o link do e-mail: FRONTEND_URL + "/reset-password?token=..."
+      // Só para visitantes: quem já está logado vai para /teams
+      {
+        path: '',
+        canActivateChild: [guestGuard],
+        children: [
+          { path: 'login', component: Login },
+          { path: 'register', component: Register },
+          { path: 'verify-2fa', component: VerifyTwoFactor },
+          { path: 'forgot-password', component: ForgotPassword },
+        ],
+      },
+      // Aberta para todos. Precisa bater com o link do e-mail: FRONTEND_URL + "/reset-password?token=..."
       { path: 'reset-password', component: ResetPassword },
     ],
   },
 
-  // App: todas dentro do AppLayout (cabeçalho com sino e "Sair")
+  // App: todas dentro do AppLayout (cabeçalho com sino e "Sair"), só para usuários logados
   {
     path: '',
     component: AppLayout,
+    canActivate: [authGuard],
+    canActivateChild: [authGuard],
     children: [
       { path: 'teams', component: Teams },
       { path: 'teams/new', component: CreateTeam },

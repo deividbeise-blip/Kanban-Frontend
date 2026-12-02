@@ -49,3 +49,8 @@
     @apply outline-2 outline-offset-2 outline-neon-cyan;
   }
 }
+
+/* Link de texto com a cor neon (ex.: "Esqueci minha senha", "Cadastre-se") */
+@utility link-neon {
+  @apply rounded font-semibold text-neon-cyan underline-offset-4 hover:underline;
+}

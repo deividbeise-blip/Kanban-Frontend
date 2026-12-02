@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { Icon } from '../../components/icon/icon';
 import { Logo } from '../../components/logo/logo';
+import { AuthService } from '../../core/auth/auth.service';
 
 /**
  * Moldura das telas do app (equipes, board...): cabeçalho com logo, sino e "Sair".
@@ -14,9 +15,10 @@ import { Logo } from '../../components/logo/logo';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppLayout {
-  private readonly router = inject(Router);
+  private readonly auth = inject(AuthService);
 
+  /** Descarta os tokens e volta para o login. */
   protected logout(): void {
-    this.router.navigateByUrl('/login');
+    this.auth.logout();
   }
 }
