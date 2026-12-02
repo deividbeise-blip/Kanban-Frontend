@@ -1,0 +1,52 @@
+<ul class="space-y-3">
+  @for (member of sorted(); track member.userId) {
+    <li
+      class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-panel-field/60 px-4 py-3"
+      [attr.data-testid]="'member-' + member.userId"
+    >
+      <div class="min-w-0">
+        <p class="truncate font-medium">
+          {{ member.userName }}
+          @if (member.userId === currentUserId()) {
+            <span class="text-sm font-normal text-white/60">(você)</span>
+          }
+        </p>
+        <p class="truncate text-sm text-white/60">{{ member.userEmail }}</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        @if (member.userId === masterId()) {
+          <span
+            class="rounded-full border border-neon-pink/70 bg-glass-purple/40 px-2.5 py-0.5 text-xs font-semibold text-neon-pink"
+          >
+            Master
+          </span>
+        }
+
+        @if (showActions(member)) {
+          @if (busyUserId() === member.userId) {
+            <app-spinner [size]="16" label="Processando..." />
+          }
+          <button
+            type="button"
+            class="cursor-pointer rounded-lg px-3 py-1.5 text-sm font-semibold text-neon-cyan transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50"
+            [attr.aria-label]="'Tornar ' + member.userName + ' master da equipe'"
+            [disabled]="busyUserId() !== null"
+            (click)="makeMaster.emit(member)"
+          >
+            Tornar master
+          </button>
+          <button
+            type="button"
+            class="cursor-pointer rounded-lg px-3 py-1.5 text-sm font-semibold text-red-300 transition hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-50"
+            [attr.aria-label]="'Remover ' + member.userName + ' da equipe'"
+            [disabled]="busyUserId() !== null"
+            (click)="remove.emit(member)"
+          >
+            Remover
+          </button>
+        }
+      </div>
+    </li>
+  }
+</ul>

@@ -1,0 +1,186 @@
+<section class="mx-auto max-w-3xl">
+  <a [routerLink]="['/teams', teamId]" class="link-neon mb-4 inline-block text-sm">
+    ← Voltar para o board
+  </a>
+  <h1 class="mb-6 text-2xl font-semibold">
+    Configurações da equipe
+    @if (team(); as t) {
+      <span class="block text-base font-normal text-white/70">{{ t.name }}</span>
+    }
+  </h1>
+
+  @if (feedback(); as message) {
+    <app-alert [kind]="message.kind" class="mb-6">
+      <div class="flex items-start justify-between gap-3">
+        <p>{{ message.text }}</p>
+        <button
+          type="button"
+          class="shrink-0 cursor-pointer rounded"
+          aria-label="Fechar aviso"
+          (click)="feedback.set(null)"
+        >
+          <app-icon name="close" [size]="16" />
+        </button>
+      </div>
+    </app-alert>
+  }
+
+  @if (loading()) {
+    <div class="flex justify-center py-16 text-accent">
+      <app-spinner [size]="32" label="Carregando configurações..." />
+    </div>
+  } @else if (loadError()) {
+    <app-alert kind="error">
+      <p>{{ loadError() }}</p>
+      <button type="button" class="mt-2 cursor-pointer font-semibold underline" (click)="load()">
+        Tentar de novo
+      </button>
+    </app-alert>
+  } @else if (team(); as t) {
+    <div class="space-y-6">
+      @if (isMaster()) {
+        <app-panel data-testid="rename-section">
+          <h2 class="mb-4 text-lg font-semibold">Nome da equipe</h2>
+          <form
+            [formGroup]="renameForm"
+            (ngSubmit)="rename()"
+            novalidate
+            class="flex flex-col gap-3 sm:flex-row sm:items-start"
+          >
+            <app-text-field
+              class="flex-1"
+              label="Nome"
+              formControlName="name"
+              appearance="app"
+              autocomplete="off"
+              [maxlength]="100"
+              [error]="renameError()"
+            />
+            <button appButton variant="light" type="submit" class="sm:mt-7" [loading]="renaming()">
+              Salvar nome
+            </button>
+          </form>
+        </app-panel>
+      }
+
+      <app-panel data-testid="members-section">
+        <h2 class="mb-4 text-lg font-semibold">
+          Membros <span class="text-white/60">({{ members().length }})</span>
+        </h2>
+        <app-members-list
+          [members]="members()"
+          [masterId]="t.masterId"
+          [currentUserId]="currentUserId()"
+          [canManage]="isMaster()"
+          [busyUserId]="busyUserId()"
+          (makeMaster)="askMakeMaster($event)"
+          (remove)="askRemove($event)"
+        />
+      </app-panel>
+
+      @if (isMaster()) {
+        <app-panel data-testid="invitations-section">
+          <h2 class="mb-4 text-lg font-semibold">Convites pendentes</h2>
+
+          @if (invitations().length === 0) {
+            <p class="mb-5 text-sm text-white/70">Nenhum convite aguardando resposta.</p>
+          } @else {
+            <ul class="mb-6 space-y-3">
+              @for (invitation of invitations(); track invitation.id) {
+                <li
+                  class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-panel-field/60 px-4 py-3"
+                >
+                  <div class="min-w-0">
+                    <p class="truncate font-medium">{{ invitation.invitedUserName }}</p>
+                    <p class="truncate text-sm text-white/60">{{ invitation.invitedUserEmail }}</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    @if (busyInvitationId() === invitation.id) {
+                      <app-spinner [size]="16" label="Cancelando convite..." />
+                    }
+                    <button
+                      type="button"
+                      class="cursor-pointer rounded-lg px-3 py-1.5 text-sm font-semibold text-red-300 transition hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-50"
+                      [attr.aria-label]="'Cancelar convite para ' + invitation.invitedUserEmail"
+                      [disabled]="busyInvitationId() !== null"
+                      (click)="cancelInvitation(invitation)"
+                    >
+                      Cancelar
+                    </button>
+                  </div>
+                </li>
+              }
+            </ul>
+          }
+
+          <form
+            [formGroup]="inviteForm"
+            (ngSubmit)="invite()"
+            novalidate
+            class="flex flex-col gap-3 sm:flex-row sm:items-start"
+          >
+            <app-text-field
+              class="flex-1"
+              label="Convidar por e-mail"
+              type="email"
+              formControlName="email"
+              appearance="app"
+              autocomplete="off"
+              placeholder="pessoa@exemplo.com"
+              hint="A pessoa precisa ter conta no Kanban."
+              [maxlength]="150"
+              [error]="inviteError()"
+            />
+            <button appButton variant="field" type="submit" class="sm:mt-7" [loading]="inviting()">
+              <app-icon name="plus" [size]="18" />
+              Convidar
+            </button>
+          </form>
+        </app-panel>
+      }
+
+      <app-panel data-testid="leave-section">
+        <h2 class="mb-2 text-lg font-semibold">Sair da equipe</h2>
+        @if (isMaster()) {
+          <p id="leave-hint" class="mb-4 text-sm text-white/75">
+            Você é o master desta equipe. Para sair, primeiro use "Tornar master" em outro membro.
+          </p>
+          <!-- aria-disabled (e não disabled) para o botão continuar focável e a explicação ser lida -->
+          <button
+            appButton
+            variant="field"
+            type="button"
+            class="cursor-not-allowed opacity-60"
+            aria-disabled="true"
+            aria-describedby="leave-hint"
+          >
+            Sair da equipe
+          </button>
+        } @else {
+          <p class="mb-4 text-sm text-white/75">
+            Você deixa de ver o board e as tasks desta equipe. Para voltar, precisa de um novo
+            convite.
+          </p>
+          <button appButton variant="danger" type="button" (click)="askLeave()">
+            Sair da equipe
+          </button>
+        }
+      </app-panel>
+
+      @if (isMaster()) {
+        <app-danger-zone [teamName]="t.name" [deleting]="deleting()" (deleteTeam)="deleteTeam()" />
+      }
+    </div>
+  }
+</section>
+
+<app-confirm-dialog
+  [open]="!!confirm()"
+  [title]="confirm()?.title ?? ''"
+  [message]="confirm()?.message ?? ''"
+  [confirmLabel]="confirm()?.confirmLabel ?? 'Confirmar'"
+  [confirmVariant]="confirm()?.variant ?? 'danger'"
+  [loading]="confirming()"
+  (confirmed)="runConfirmed()"
+  (cancelled)="cancelConfirm()"
+/>

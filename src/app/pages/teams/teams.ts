@@ -8,6 +8,7 @@ import { Spinner } from '../../components/spinner/spinner';
 import { parseApiError } from '../../core/api/api-error';
 import { TeamsApi } from '../../core/api/teams-api';
 import { AuthService } from '../../core/auth/auth.service';
+import { FlashMessages } from '../../core/feedback/flash-messages';
 import { Team } from '../../core/models/team.models';
 
 @Component({
@@ -23,6 +24,8 @@ export class Teams implements OnInit {
   protected readonly teams = signal<Team[]>([]);
   protected readonly loading = signal(true);
   protected readonly error = signal<string | null>(null);
+  /** Mensagem deixada pela tela anterior (ex.: "Você saiu da equipe."). */
+  protected readonly notice = signal(inject(FlashMessages).consume());
 
   ngOnInit(): void {
     this.load();

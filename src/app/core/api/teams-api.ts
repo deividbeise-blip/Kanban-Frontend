@@ -31,4 +31,29 @@ export class TeamsApi {
   members(teamId: number): Observable<TeamMember[]> {
     return this.http.get<TeamMember[]>(`${this.base}/team-members/team/${teamId}`);
   }
+
+  /** Renomeia a equipe (só o master). */
+  rename(teamId: number, name: string): Observable<Team> {
+    return this.http.put<Team>(`${this.base}/teams/${teamId}`, { name });
+  }
+
+  /** Exclui a equipe (só o master). */
+  delete(teamId: number): Observable<void> {
+    return this.http.delete<void>(`${this.base}/teams/${teamId}`);
+  }
+
+  /** Passa o papel de master para outro membro (só o master). */
+  transferMaster(teamId: number, userId: number): Observable<Team> {
+    return this.http.post<Team>(`${this.base}/teams/${teamId}/transfer-master`, { userId });
+  }
+
+  /** Remove um membro da equipe (só o master). */
+  removeMember(teamId: number, userId: number): Observable<void> {
+    return this.http.delete<void>(`${this.base}/teams/${teamId}/members/${userId}`);
+  }
+
+  /** O usuário logado sai da equipe. O master recebe 409: precisa transferir o papel antes. */
+  leave(teamId: number): Observable<void> {
+    return this.http.post<void>(`${this.base}/teams/${teamId}/leave`, null);
+  }
 }

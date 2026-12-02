@@ -1,7 +1,17 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 export type IconName =
-  'plus' | 'bell' | 'logout' | 'switch' | 'eye' | 'eye-off' | 'close' | 'edit' | 'trash' | 'check';
+  | 'plus'
+  | 'bell'
+  | 'logout'
+  | 'switch'
+  | 'eye'
+  | 'eye-off'
+  | 'close'
+  | 'edit'
+  | 'trash'
+  | 'check'
+  | 'settings';
 
 /**
  * Ícones SVG em linha (sem biblioteca externa). Herdam a cor do texto (currentColor).

@@ -5,6 +5,7 @@ export interface Team {
   masterId: number;
 }
 
+/** Usado para criar e para renomear (PUT /teams/{id}). */
 export interface CreateTeamRequest {
   name: string;
 }

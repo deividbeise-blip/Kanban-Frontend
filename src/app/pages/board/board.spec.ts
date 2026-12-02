@@ -3,10 +3,11 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
 import { of } from 'rxjs';
 import { settle } from '../../../testing/settle';
 import { AuthService } from '../../core/auth/auth.service';
+import { FlashMessages } from '../../core/feedback/flash-messages';
 import { Task, TaskStatus } from '../../core/models/task.models';
 import { Board } from './board';
 
@@ -71,6 +72,24 @@ describe('Board', () => {
     patch.flush({});
     await settle(fixture);
     backend.expectOne('/api/tasks/team/3').flush(TASKS);
+  });
+
+  it('goes back to /teams with a message when the user lost access (403)', async () => {
+    setup(2);
+    const router = TestBed.inject(Router);
+    vi.spyOn(router, 'navigate').mockResolvedValue(true);
+    const fixture = TestBed.createComponent(Board);
+    fixture.detectChanges();
+    backend.expectOne('/api/teams/mine').flush([]);
+    backend
+      .expectOne('/api/tasks/team/3')
+      .flush({ message: 'Acesso negado.' }, { status: 403, statusText: 'Forbidden' });
+    await settle(fixture);
+
+    expect(router.navigate).toHaveBeenCalledWith(['/teams']);
+    expect(TestBed.inject(FlashMessages).consume()?.text).toBe(
+      'Você não faz mais parte desta equipe.',
+    );
   });
 
   describe('drag and drop', () => {

@@ -40,8 +40,8 @@ export class TaskCard {
 
   /** Iniciais do responsável para o "avatar". */
   protected readonly initials = computed(() =>
-    this.task()
-      .userName.split(/\s+/)
+    (this.task().userName ?? '')
+      .split(/\s+/)
       .filter(Boolean)
       .slice(0, 2)
       .map((part) => part[0]?.toUpperCase())
