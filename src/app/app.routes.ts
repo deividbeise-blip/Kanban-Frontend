@@ -4,6 +4,7 @@ import { AppLayout } from './layouts/app-layout/app-layout';
 import { AuthLayout } from './layouts/auth-layout/auth-layout';
 import { Board } from './pages/board/board';
 import { CreateTeam } from './pages/create-team/create-team';
+import { EditTask } from './pages/edit-task/edit-task';
 import { ForgotPassword } from './pages/forgot-password/forgot-password';
 import { Login } from './pages/login/login';
 import { NewTask } from './pages/new-task/new-task';
@@ -49,6 +50,7 @@ export const routes: Routes = [
       { path: 'teams/new', component: CreateTeam },
       { path: 'teams/:teamId', component: Board },
       { path: 'teams/:teamId/tasks/new', component: NewTask },
+      { path: 'teams/:teamId/tasks/:taskId/edit', component: EditTask },
     ],
   },
 

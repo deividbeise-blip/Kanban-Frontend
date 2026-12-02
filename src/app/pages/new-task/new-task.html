@@ -1,1 +1,35 @@
-<p>new-task works!</p>
+<section class="mx-auto max-w-2xl">
+  <a [routerLink]="['/teams', teamId]" class="link-neon mb-4 inline-block text-sm">
+    ← Voltar para o board
+  </a>
+  <h1 class="mb-6 text-2xl font-semibold">
+    Nova Issue
+    @if (context(); as ctx) {
+      <span class="block text-base font-normal text-white/70">{{ ctx.team.name }}</span>
+    }
+  </h1>
+
+  @if (loading()) {
+    <div class="flex justify-center py-16 text-accent">
+      <app-spinner [size]="32" label="Carregando equipe..." />
+    </div>
+  } @else if (loadError()) {
+    <app-alert kind="error">{{ loadError() }}</app-alert>
+  } @else if (!isMaster()) {
+    <app-alert kind="info">Só o master da equipe pode criar issues.</app-alert>
+  } @else if (context(); as ctx) {
+    <app-panel>
+      @if (error()) {
+        <app-alert kind="error" class="mb-5">{{ error() }}</app-alert>
+      }
+      <app-task-form
+        submitLabel="Criar issue"
+        [members]="ctx.members"
+        [loading]="saving()"
+        [fieldErrors]="fieldErrors()"
+        (save)="create($event)"
+        (cancel)="backToBoard()"
+      />
+    </app-panel>
+  }
+</section>
