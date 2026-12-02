@@ -38,13 +38,25 @@
 
   <div class="mt-4 flex items-center justify-between gap-2">
     <p class="flex min-w-0 items-center gap-2 text-sm text-white/85">
-      <span
-        class="grid size-7 shrink-0 place-items-center rounded-full bg-accent/25 text-xs font-bold text-accent"
-        aria-hidden="true"
-      >
-        {{ initials() }}
-      </span>
-      <span class="truncate"><span class="sr-only">Responsável: </span>{{ task().userName }}</span>
+      @if (task().userName) {
+        <span
+          class="grid size-7 shrink-0 place-items-center rounded-full bg-accent/25 text-xs font-bold text-accent"
+          aria-hidden="true"
+        >
+          {{ initials() }}
+        </span>
+        <span class="truncate"
+          ><span class="sr-only">Responsável: </span>{{ task().userName }}</span
+        >
+      } @else {
+        <span
+          class="grid size-7 shrink-0 place-items-center rounded-full border border-dashed border-white/40 text-xs text-white/60"
+          aria-hidden="true"
+        >
+          ?
+        </span>
+        <span class="truncate text-white/60 italic">Sem responsável</span>
+      }
     </p>
 
     <label [for]="selectId()" class="sr-only">Mover "{{ task().title }}" para</label>

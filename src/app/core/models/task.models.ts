@@ -7,9 +7,9 @@ export interface Task {
   title: string;
   description: string | null;
   status: TaskStatus;
-  /** Responsável pela task. */
-  userId: number;
-  userName: string;
+  /** Responsável pela task. Null quando a task está sem responsável (ex.: ele saiu da equipe). */
+  userId: number | null;
+  userName: string | null;
   teamId: number;
 }
 
