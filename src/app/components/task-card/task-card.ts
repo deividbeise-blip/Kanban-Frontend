@@ -12,7 +12,8 @@ import { Icon } from '../icon/icon';
 /**
  * Card de uma task no board: título, descrição e responsável.
  * - "Mover para" (todos os membros): alternativa ao arrastar, acessível pelo teclado.
- * - Editar/Excluir: só aparecem para o master (`canManage`).
+ * - Editar/Excluir: qualquer membro da equipe.
+ * - Única regra de master no card: só ele pode escolher "Done" (`canMoveToDone`).
  */
 @Component({
   selector: 'app-task-card',
@@ -26,8 +27,8 @@ import { Icon } from '../icon/icon';
 })
 export class TaskCard {
   readonly task = input.required<Task>();
-  /** Master: pode editar, excluir e mover para "Done". */
-  readonly canManage = input(false, { transform: booleanAttribute });
+  /** Só o master pode mover para "Done" (RN02). */
+  readonly canMoveToDone = input(false, { transform: booleanAttribute });
   /** Enquanto uma ação desta task está em andamento. */
   readonly busy = input(false, { transform: booleanAttribute });
 

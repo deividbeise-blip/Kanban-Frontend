@@ -108,7 +108,7 @@
                 >
                   <app-task-card
                     [task]="task"
-                    [canManage]="isMaster()"
+                    [canMoveToDone]="isMaster()"
                     [busy]="isBusy(task)"
                     (move)="moveTask($event)"
                     (edit)="editTask($event)"
