@@ -15,8 +15,6 @@
     </div>
   } @else if (loadError()) {
     <app-alert kind="error">{{ loadError() }}</app-alert>
-  } @else if (!isMaster()) {
-    <app-alert kind="info">Só o master da equipe pode criar issues.</app-alert>
   } @else if (context(); as ctx) {
     <app-panel>
       @if (error()) {
