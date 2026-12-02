@@ -20,6 +20,11 @@ export class InvitationsApi {
     return this.http.get<TeamInvitation[]>(`${this.base}/teams/${teamId}/invitations`);
   }
 
+  /** Cancela um convite pendente (só o master). O convite passa para CANCELED. */
+  cancel(teamId: number, invitationId: number): Observable<void> {
+    return this.http.delete<void>(`${this.base}/teams/${teamId}/invitations/${invitationId}`);
+  }
+
   /** Convites pendentes do usuário logado. */
   mine(): Observable<TeamInvitation[]> {
     return this.http.get<TeamInvitation[]>(`${this.base}/invitations/mine`);

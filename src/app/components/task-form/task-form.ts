@@ -64,11 +64,17 @@ export class TaskForm {
     effect(() => {
       const task = this.task();
       if (task) {
+        // Sem responsável, ou responsável que saiu da equipe: o select começa vazio
+        // e o master precisa escolher um novo membro.
+        const stillMember = this.members().some((m) => m.userId === task.userId);
         this.form.reset({
           title: task.title,
           description: task.description ?? '',
-          userId: task.userId,
+          userId: stillMember ? task.userId : null,
         });
+        if (!stillMember) {
+          this.form.controls.userId.markAsTouched();
+        }
       }
     });
     // Ao receber erros do backend, mostra cada um embaixo do seu campo.
@@ -82,7 +88,9 @@ export class TaskForm {
   protected errorFor(field: 'title' | 'description' | 'userId'): string | null {
     const control = this.form.controls[field];
     return control.touched || this.submitted()
-      ? errorMessage(control, { required: field === 'userId' ? 'Escolha o responsável.' : '' })
+      ? errorMessage(control, {
+          required: field === 'userId' ? 'Escolha um responsável entre os membros da equipe.' : '',
+        })
       : null;
   }
 

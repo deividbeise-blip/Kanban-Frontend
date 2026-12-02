@@ -79,6 +79,12 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/board/board').then((m) => m.Board),
       },
       {
+        path: 'teams/:teamId/settings',
+        title: 'Configurações da equipe',
+        loadComponent: () =>
+          import('./pages/team-settings/team-settings').then((m) => m.TeamSettings),
+      },
+      {
         path: 'teams/:teamId/tasks/new',
         title: 'Nova Issue',
         loadComponent: () => import('./pages/new-task/new-task').then((m) => m.NewTask),

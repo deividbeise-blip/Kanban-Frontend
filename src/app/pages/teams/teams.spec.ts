@@ -4,6 +4,7 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
+import { FlashMessages } from '../../core/feedback/flash-messages';
 import { settle } from '../../../testing/settle';
 import { Teams } from './teams';
 
@@ -45,5 +46,18 @@ describe('Teams', () => {
     await settle(fixture);
 
     expect(fixture.nativeElement.textContent).toContain('aguarde um convite');
+  });
+
+  it('shows the message left by the previous screen only once', async () => {
+    TestBed.inject(FlashMessages).show('success', 'Você saiu da equipe "Time Azul".');
+    const fixture = TestBed.createComponent(Teams);
+    fixture.detectChanges();
+    TestBed.inject(HttpTestingController).expectOne('/api/teams/mine').flush([]);
+    await settle(fixture);
+
+    expect(fixture.nativeElement.querySelector('[role="status"]')?.textContent).toContain(
+      'Você saiu da equipe',
+    );
+    expect(TestBed.inject(FlashMessages).consume()).toBeNull();
   });
 });
