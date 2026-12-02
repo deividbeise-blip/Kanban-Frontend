@@ -51,7 +51,8 @@
     </app-alert>
   } @else {
     <div class="overflow-x-auto pb-4">
-      <div class="grid min-w-[64rem] grid-cols-4 gap-4">
+      <!-- cdkDropListGroup: liga as 4 listas para os cards poderem passar de uma para outra -->
+      <div class="grid min-w-[64rem] grid-cols-4 gap-4" cdkDropListGroup>
         @for (column of columns(); track column.status) {
           <section
             class="flex flex-col rounded-3xl p-3"
@@ -69,9 +70,21 @@
               </span>
             </header>
 
-            <ul class="flex min-h-24 flex-1 flex-col gap-3">
+            <ul
+              class="board-dropzone flex min-h-24 flex-1 flex-col gap-3 rounded-2xl"
+              cdkDropList
+              [cdkDropListData]="column.status"
+              [cdkDropListEnterPredicate]="canDropInto"
+              [attr.data-testid]="'dropzone-' + column.slug"
+              (cdkDropListDropped)="onDrop($event)"
+            >
               @for (task of column.tasks; track task.id) {
-                <li>
+                <li
+                  class="cursor-grab active:cursor-grabbing"
+                  cdkDrag
+                  [cdkDragData]="task"
+                  [cdkDragDisabled]="isBusy(task)"
+                >
                   <app-task-card
                     [task]="task"
                     [canManage]="isMaster()"

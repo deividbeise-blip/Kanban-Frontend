@@ -1,3 +1,4 @@
+import { CdkDrag, CdkDragDrop, CdkDropList, CdkDropListGroup } from '@angular/cdk/drag-drop';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -19,7 +20,18 @@ import { BOARD_COLUMNS } from './board-columns';
 
 @Component({
   selector: 'app-board',
-  imports: [RouterLink, Alert, Button, ConfirmDialog, Icon, Spinner, TaskCard],
+  imports: [
+    RouterLink,
+    CdkDrag,
+    CdkDropList,
+    CdkDropListGroup,
+    Alert,
+    Button,
+    ConfirmDialog,
+    Icon,
+    Spinner,
+    TaskCard,
+  ],
   templateUrl: './board.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -103,22 +115,51 @@ export class Board {
     }
   }
 
+  /**
+   * Muda o status com atualização otimista: a task já aparece na coluna nova e, se o
+   * backend recusar (ex.: 403 ao mover para "Done" sem ser master), volta para a coluna antiga.
+   */
   protected async moveTask({ task, status }: { task: Task; status: TaskStatus }): Promise<void> {
+    if (status === task.status) {
+      return;
+    }
     if (status === 'Done' && !this.isMaster()) {
       this.actionError.set('Só o master pode mover uma task para "Done".');
       return;
     }
     this.actionError.set(null);
+    this.setStatus(task.id, status);
     this.setBusy(task.id, true);
     try {
       await firstValueFrom(this.tasksApi.updateStatus(task.id, status));
     } catch (err) {
+      // Rollback: só desta task, para não desfazer outras mudanças feitas enquanto isso.
+      this.setStatus(task.id, task.status);
       this.actionError.set(parseApiError(err).message);
     } finally {
       this.setBusy(task.id, false);
       await this.refreshTasks();
     }
   }
+
+  /**
+   * Drag and drop (Angular CDK). Cada coluna é um cdkDropList cujo `data` é o status;
+   * cada card é um cdkDrag cujo `data` é a task. Soltar em outra coluna = mudar o status.
+   * A ordem dentro da coluna não existe no backend, então reordenar na mesma coluna é ignorado.
+   */
+  protected onDrop(event: CdkDragDrop<TaskStatus, TaskStatus, Task>): void {
+    if (event.previousContainer === event.container) {
+      return;
+    }
+    this.moveTask({ task: event.item.data, status: event.container.data });
+  }
+
+  /**
+   * Chamado pelo CDK enquanto arrasta: diz se a coluna aceita o card.
+   * Arrow function para manter o `this` (o CDK chama a função "solta").
+   */
+  protected readonly canDropInto = (_drag: CdkDrag<Task>, drop: CdkDropList<TaskStatus>) =>
+    drop.data !== 'Done' || this.isMaster();
 
   protected editTask(task: Task): void {
     this.router.navigate(['/teams', this.teamId, 'tasks', task.id, 'edit']);
@@ -152,6 +193,12 @@ export class Board {
 
   protected isBusy(task: Task): boolean {
     return this.busyIds().has(task.id);
+  }
+
+  private setStatus(taskId: number, status: TaskStatus): void {
+    this.tasks.update((tasks) =>
+      tasks.map((task) => (task.id === taskId ? { ...task, status } : task)),
+    );
   }
 
   private setBusy(taskId: number, busy: boolean): void {
