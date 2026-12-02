@@ -1,1 +1,76 @@
-<p>create-team works!</p>
+<section class="mx-auto max-w-2xl">
+  <h1 class="mb-6 text-2xl font-semibold">Criar equipe</h1>
+
+  <app-panel>
+    @if (error()) {
+      <app-alert kind="error" class="mb-5">{{ error() }}</app-alert>
+    }
+    @if (invitedEmails().length > 0) {
+      <app-alert kind="success" class="mb-5">
+        Convites enviados para: {{ invitedEmails().join(', ') }}
+      </app-alert>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="space-y-6">
+      <app-text-field
+        label="Nome da equipe"
+        formControlName="name"
+        appearance="app"
+        [maxlength]="100"
+        [hint]="createdTeam() ? 'Equipe criada.' : undefined"
+        [error]="nameError()"
+      />
+
+      <fieldset class="space-y-4">
+        <legend class="mb-1 text-sm font-medium">Convidar membros (opcional)</legend>
+        <p class="text-xs text-white/70">
+          A pessoa precisa ter conta no Kanban. O convite aparece no sino de notificações dela.
+        </p>
+
+        <div formArrayName="emails" class="space-y-4">
+          @for (control of emails.controls; track control; let i = $index) {
+            <div data-email-row class="flex items-start gap-2">
+              <app-text-field
+                class="flex-1"
+                [label]="'E-mail ' + (i + 1)"
+                type="email"
+                appearance="app"
+                autocomplete="off"
+                placeholder="pessoa@exemplo.com"
+                [formControlName]="i"
+                [maxlength]="150"
+                [error]="emailError(control)"
+              />
+              <button
+                type="button"
+                class="mt-8 inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl text-white/70 transition hover:bg-white/10 hover:text-white"
+                [attr.aria-label]="'Remover e-mail ' + (i + 1)"
+                (click)="removeEmail(i)"
+              >
+                <app-icon name="close" [size]="18" />
+              </button>
+            </div>
+          }
+        </div>
+
+        <button appButton variant="field" type="button" (click)="addEmail()">
+          <app-icon name="plus" [size]="18" />
+          Adicionar e-mail
+        </button>
+      </fieldset>
+
+      <div class="flex flex-wrap items-center justify-end gap-3 border-t border-white/10 pt-6">
+        @if (createdTeam()) {
+          <button appButton variant="text" type="button" (click)="goToBoard()">
+            Ir para o board sem convidar
+          </button>
+        } @else {
+          <a appButton variant="text" routerLink="/teams">Cancelar</a>
+        }
+        <button appButton variant="light" type="submit" [loading]="loading()">
+          {{ createdTeam() ? 'Enviar convites' : 'Criar equipe' }}
+        </button>
+      </div>
+    </form>
+  </app-panel>
+</section>

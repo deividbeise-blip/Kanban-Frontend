@@ -1,1 +1,137 @@
-<p>board works!</p>
+<section>
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <p class="text-sm text-white/60">Equipe</p>
+      <h1 class="text-2xl font-semibold">{{ team()?.name ?? 'Board' }}</h1>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      @if (isMaster()) {
+        <a appButton variant="light" [routerLink]="['/teams', teamId, 'tasks', 'new']">
+          <app-icon name="plus" [size]="18" />
+          Nova Issue
+        </a>
+      }
+      <a appButton variant="field" routerLink="/teams">
+        <app-icon name="switch" [size]="18" />
+        Alternar equipe
+      </a>
+    </div>
+  </div>
+
+  @if (actionError()) {
+    <app-alert kind="error" class="mb-4">
+      <div class="flex items-start justify-between gap-3">
+        <p>{{ actionError() }}</p>
+        <button
+          type="button"
+          class="shrink-0 cursor-pointer rounded"
+          aria-label="Fechar aviso"
+          (click)="actionError.set(null)"
+        >
+          <app-icon name="close" [size]="16" />
+        </button>
+      </div>
+    </app-alert>
+  }
+
+  @if (loading()) {
+    <div class="flex justify-center py-16 text-accent">
+      <app-spinner [size]="32" label="Carregando board..." />
+    </div>
+  } @else if (loadError()) {
+    <app-alert kind="error">
+      <p>{{ loadError() }}</p>
+      <div class="mt-2 flex gap-4">
+        <button type="button" class="cursor-pointer font-semibold underline" (click)="load()">
+          Tentar de novo
+        </button>
+        <a routerLink="/teams" class="font-semibold underline">Ver minhas equipes</a>
+      </div>
+    </app-alert>
+  } @else {
+    @if (tasks().length === 0) {
+      <app-alert kind="info" class="mb-4">
+        Esta equipe ainda não tem tasks.
+        @if (isMaster()) {
+          Clique em <strong>Nova Issue</strong> para criar a primeira.
+        } @else {
+          Quando o master criar uma task, ela aparece aqui.
+        }
+      </app-alert>
+    }
+
+    <p id="board-instructions" class="sr-only">
+      Arraste os cards entre as colunas para mudar o status. Pelo teclado, use o seletor de status
+      de cada card.
+    </p>
+
+    <!-- 1 coluna no celular, 2 no tablet, 4 em telas largas.
+         cdkDropListGroup: liga as 4 listas para os cards poderem passar de uma para outra -->
+    <div class="pb-4" aria-describedby="board-instructions">
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4" cdkDropListGroup>
+        @for (column of columns(); track column.status) {
+          <section
+            class="flex flex-col rounded-3xl p-3"
+            [class]="column.colorClass"
+            [attr.data-testid]="'column-' + column.slug"
+            [attr.aria-labelledby]="'column-title-' + column.slug"
+          >
+            <header class="mb-3 flex items-center justify-between px-2 pt-1">
+              <h2 [id]="'column-title-' + column.slug" class="font-semibold">
+                {{ column.status }}
+              </h2>
+              <span class="rounded-full bg-white/15 px-2.5 py-0.5 text-sm">
+                {{ column.tasks.length }}
+                <span class="sr-only">tasks</span>
+              </span>
+            </header>
+
+            <ul
+              class="board-dropzone flex min-h-24 flex-1 flex-col gap-3 rounded-2xl"
+              cdkDropList
+              [cdkDropListData]="column.status"
+              [cdkDropListEnterPredicate]="canDropInto"
+              [attr.data-testid]="'dropzone-' + column.slug"
+              (cdkDropListDropped)="onDrop($event)"
+            >
+              @for (task of column.tasks; track task.id) {
+                <li
+                  class="cursor-grab active:cursor-grabbing"
+                  cdkDrag
+                  [cdkDragData]="task"
+                  [cdkDragDisabled]="isBusy(task)"
+                >
+                  <app-task-card
+                    [task]="task"
+                    [canManage]="isMaster()"
+                    [busy]="isBusy(task)"
+                    (move)="moveTask($event)"
+                    (edit)="editTask($event)"
+                    (remove)="askDelete($event)"
+                  />
+                </li>
+              } @empty {
+                <li
+                  class="rounded-2xl border border-dashed border-white/25 px-4 py-6 text-center text-sm text-white/60"
+                >
+                  Nenhuma task aqui
+                </li>
+              }
+            </ul>
+          </section>
+        }
+      </div>
+    </div>
+  }
+</section>
+
+<app-confirm-dialog
+  title="Excluir task?"
+  confirmLabel="Excluir"
+  [open]="!!taskToDelete()"
+  [message]="deleteMessage()"
+  [loading]="deleting()"
+  (confirmed)="confirmDelete()"
+  (cancelled)="cancelDelete()"
+/>

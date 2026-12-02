@@ -1,1 +1,54 @@
-<p>register works!</p>
+<app-glass-card>
+  <header class="mb-8 text-center">
+    <app-logo />
+    <h1 class="mt-3 text-lg font-medium text-white/90">Crie sua conta</h1>
+  </header>
+
+  @if (error()) {
+    <app-alert kind="error" class="mb-5">{{ error() }}</app-alert>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="space-y-5">
+    <app-text-field
+      label="Nome"
+      formControlName="name"
+      autocomplete="name"
+      [maxlength]="100"
+      [error]="errorFor('name')"
+    />
+
+    <app-text-field
+      label="E-mail"
+      type="email"
+      formControlName="email"
+      autocomplete="email"
+      placeholder="voce@exemplo.com"
+      [maxlength]="150"
+      [error]="errorFor('email')"
+    />
+
+    <app-password-field
+      label="Senha"
+      formControlName="password"
+      autocomplete="new-password"
+      hint="De 8 a 72 caracteres."
+      [maxlength]="72"
+      [error]="errorFor('password')"
+    />
+
+    <app-password-field
+      label="Confirme a senha"
+      formControlName="confirmPassword"
+      autocomplete="new-password"
+      [maxlength]="72"
+      [error]="errorFor('confirmPassword')"
+    />
+
+    <button appButton variant="text" type="submit" block [loading]="loading()">Criar conta</button>
+  </form>
+
+  <p class="mt-6 text-center text-sm text-white/80">
+    Já tem conta?
+    <a routerLink="/login" class="link-neon">Entrar</a>
+  </p>
+</app-glass-card>

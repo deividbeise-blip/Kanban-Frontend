@@ -1,21 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { NotFound } from './not-found';
 
 describe('NotFound', () => {
-  let component: NotFound;
-  let fixture: ComponentFixture<NotFound>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [NotFound],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(NotFound);
-    component = fixture.componentInstance;
+  it('shows the 404 message with a link back home', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(NotFound);
     await fixture.whenStable();
-  });
+    const el = fixture.nativeElement as HTMLElement;
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(el.querySelector('h1')?.textContent).toContain('Página não encontrada');
+    expect(el.querySelector('a')?.getAttribute('href')).toBe('/');
   });
 });
