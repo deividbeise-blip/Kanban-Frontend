@@ -74,3 +74,14 @@
 .board-dropzone.cdk-drop-list-dragging {
   @apply outline-2 outline-offset-4 outline-dashed outline-white/40;
 }
+
+/* Quem pede menos movimento no sistema não vê as animações do drag and drop */
+@media (prefers-reduced-motion: reduce) {
+  .cdk-drag-animating,
+  .cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder) {
+    transition: none;
+  }
+  .cdk-drag-preview {
+    @apply rotate-0;
+  }
+}

@@ -50,9 +50,26 @@
       </div>
     </app-alert>
   } @else {
-    <div class="overflow-x-auto pb-4">
-      <!-- cdkDropListGroup: liga as 4 listas para os cards poderem passar de uma para outra -->
-      <div class="grid min-w-[64rem] grid-cols-4 gap-4" cdkDropListGroup>
+    @if (tasks().length === 0) {
+      <app-alert kind="info" class="mb-4">
+        Esta equipe ainda não tem tasks.
+        @if (isMaster()) {
+          Clique em <strong>Nova Issue</strong> para criar a primeira.
+        } @else {
+          Quando o master criar uma task, ela aparece aqui.
+        }
+      </app-alert>
+    }
+
+    <p id="board-instructions" class="sr-only">
+      Arraste os cards entre as colunas para mudar o status. Pelo teclado, use o seletor de status
+      de cada card.
+    </p>
+
+    <!-- 1 coluna no celular, 2 no tablet, 4 em telas largas.
+         cdkDropListGroup: liga as 4 listas para os cards poderem passar de uma para outra -->
+    <div class="pb-4" aria-describedby="board-instructions">
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4" cdkDropListGroup>
         @for (column of columns(); track column.status) {
           <section
             class="flex flex-col rounded-3xl p-3"
