@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
+import { AppLayout } from './layouts/app-layout/app-layout';
+import { AuthLayout } from './layouts/auth-layout/auth-layout';
 import { Board } from './pages/board/board';
 import { CreateTeam } from './pages/create-team/create-team';
 import { ForgotPassword } from './pages/forgot-password/forgot-password';
@@ -14,20 +16,36 @@ export const routes: Routes = [
   // Abrir o site sem caminho leva para a lista de equipes
   { path: '', redirectTo: 'teams', pathMatch: 'full' },
 
-  // Autenticação
-  { path: 'login', component: Login },
-  { path: 'register', component: Register },
-  { path: 'verify-2fa', component: VerifyTwoFactor },
-  { path: 'forgot-password', component: ForgotPassword },
-  // Precisa bater com o link do e-mail: FRONTEND_URL + "/reset-password?token=..."
-  { path: 'reset-password', component: ResetPassword },
+  // Autenticação: todas dentro do AuthLayout (fundo animado + rodapé)
+  {
+    path: '',
+    component: AuthLayout,
+    children: [
+      { path: 'login', component: Login },
+      { path: 'register', component: Register },
+      { path: 'verify-2fa', component: VerifyTwoFactor },
+      { path: 'forgot-password', component: ForgotPassword },
+      // Precisa bater com o link do e-mail: FRONTEND_URL + "/reset-password?token=..."
+      { path: 'reset-password', component: ResetPassword },
+    ],
+  },
 
-  // App
-  { path: 'teams', component: Teams },
-  { path: 'teams/new', component: CreateTeam },
-  { path: 'teams/:teamId', component: Board },
-  { path: 'teams/:teamId/tasks/new', component: NewTask },
+  // App: todas dentro do AppLayout (cabeçalho com sino e "Sair")
+  {
+    path: '',
+    component: AppLayout,
+    children: [
+      { path: 'teams', component: Teams },
+      { path: 'teams/new', component: CreateTeam },
+      { path: 'teams/:teamId', component: Board },
+      { path: 'teams/:teamId/tasks/new', component: NewTask },
+    ],
+  },
 
-  // Qualquer outro caminho: página 404 (precisa ser a última)
-  { path: '**', component: NotFound },
+  // Qualquer outro caminho: página 404 com o visual das telas de autenticação (precisa ser a última)
+  {
+    path: '**',
+    component: AuthLayout,
+    children: [{ path: '', component: NotFound }],
+  },
 ];
