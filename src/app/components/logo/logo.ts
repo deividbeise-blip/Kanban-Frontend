@@ -3,7 +3,9 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 /** Logo "Kanban": serif itálico em negrito. */
 @Component({
   selector: 'app-logo',
-  template: `<span class="font-logo font-bold italic tracking-tight" [class]="sizeClass[size()]">Kanban</span>`,
+  template: `<span class="font-logo font-bold italic tracking-tight" [class]="sizeClass[size()]"
+    >Kanban</span
+  >`,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'inline-block text-white' },
 })
