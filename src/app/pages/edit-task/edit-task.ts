@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  OnInit,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { Alert } from '../../components/alert/alert';
@@ -15,11 +8,10 @@ import { TaskForm, TaskFormValue } from '../../components/task-form/task-form';
 import { parseApiError } from '../../core/api/api-error';
 import { TasksApi } from '../../core/api/tasks-api';
 import { TeamsApi } from '../../core/api/teams-api';
-import { AuthService } from '../../core/auth/auth.service';
 import { Task } from '../../core/models/task.models';
-import { isTeamMaster, loadTeamContext, TeamContext } from '../../core/team/team-context';
+import { loadTeamContext, TeamContext } from '../../core/team/team-context';
 
-/** Editar task (só o master): título, descrição e responsável. O status muda no board. */
+/** Editar task (qualquer membro): título, descrição e responsável. O status muda no board. */
 @Component({
   selector: 'app-edit-task',
   imports: [RouterLink, Alert, AppPanel, Spinner, TaskForm],
@@ -29,7 +21,6 @@ import { isTeamMaster, loadTeamContext, TeamContext } from '../../core/team/team
 export class EditTask implements OnInit {
   private readonly teamsApi = inject(TeamsApi);
   private readonly tasksApi = inject(TasksApi);
-  private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly params = inject(ActivatedRoute).snapshot.paramMap;
 
@@ -43,10 +34,6 @@ export class EditTask implements OnInit {
   protected readonly saving = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly fieldErrors = signal<Record<string, string>>({});
-
-  protected readonly isMaster = computed(() =>
-    isTeamMaster(this.context()?.team, this.auth.user()),
-  );
 
   async ngOnInit(): Promise<void> {
     try {
