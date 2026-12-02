@@ -52,12 +52,52 @@ describe('Board', () => {
     expect([count('todo'), count('doing'), count('revision'), count('done')]).toEqual([1, 1, 0, 1]);
   });
 
-  it('shows "Nova Issue" and edit/delete only for the master', async () => {
+  it('shows "Nova Issue", edit and delete to a member who is not master', async () => {
     setup(2);
     const { el } = await render();
 
-    expect(el.textContent).not.toContain('Nova Issue');
-    expect(el.querySelector('[aria-label^="Excluir"]')).toBeNull();
+    const newIssue = Array.from(el.querySelectorAll('a')).find((a) =>
+      a.textContent?.includes('Nova Issue'),
+    );
+    expect(newIssue?.getAttribute('href')).toBe('/teams/3/tasks/new');
+    // Um botão de editar e um de excluir em cada um dos 3 cards.
+    expect(el.querySelectorAll('[aria-label^="Editar"]').length).toBe(3);
+    expect(el.querySelectorAll('[aria-label^="Excluir"]').length).toBe(3);
+  });
+
+  it('lets a member who is not master delete a task after confirming', async () => {
+    setup(2);
+    const { fixture, el } = await render();
+    el.querySelector<HTMLButtonElement>('[aria-label="Excluir A"]')!.click();
+    await fixture.whenStable();
+
+    // Nada é excluído antes da confirmação.
+    backend.expectNone((req) => req.method === 'DELETE');
+    const dialog = el.querySelector('app-confirm-dialog')!;
+    expect(dialog.textContent).toContain('A task "A" será excluída');
+    Array.from(dialog.querySelectorAll('button'))
+      .find((b) => b.textContent?.trim() === 'Excluir')!
+      .click();
+
+    const del = backend.expectOne('/api/tasks/1');
+    expect(del.request.method).toBe('DELETE');
+    del.flush(null);
+    await settle(fixture);
+    backend.expectOne('/api/tasks/team/3').flush(TASKS.slice(1));
+  });
+
+  it('keeps "Done" out of the status selector for members who are not master', async () => {
+    const doneOption = (el: HTMLElement) =>
+      el.querySelector<HTMLOptionElement>('[data-testid="task-card-1"] option[value="Done"]')!;
+
+    setup(2);
+    const member = await render();
+    expect(doneOption(member.el).disabled).toBe(true);
+    TestBed.resetTestingModule();
+
+    setup(1);
+    const master = await render();
+    expect(doneOption(master.el).disabled).toBe(false);
   });
 
   it('moves a task with PATCH and reloads the list', async () => {

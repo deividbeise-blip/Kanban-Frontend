@@ -14,12 +14,12 @@ export class TasksApi {
     return this.http.get<Task[]>(`${this.base}/team/${teamId}`, { params });
   }
 
-  /** Só o master (RN01). O responsável precisa ser membro da equipe. */
+  /** Qualquer membro da equipe. O responsável precisa ser membro da equipe. */
   create(body: CreateTaskRequest): Observable<Task> {
     return this.http.post<Task>(this.base, body);
   }
 
-  /** Só o master. */
+  /** Qualquer membro da equipe. */
   update(taskId: number, body: UpdateTaskRequest): Observable<Task> {
     return this.http.put<Task>(`${this.base}/${taskId}`, body);
   }
@@ -30,7 +30,7 @@ export class TasksApi {
     return this.http.patch<Task>(`${this.base}/${taskId}/status`, null, { params });
   }
 
-  /** Só o master. */
+  /** Qualquer membro da equipe. */
   delete(taskId: number): Observable<void> {
     return this.http.delete<void>(`${this.base}/${taskId}`);
   }

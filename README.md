@@ -2,8 +2,9 @@
 
 Front-end em Angular de um **Kanban para equipes**: cada usuário cria equipes, convida membros por
 e-mail e organiza as tarefas (issues) em quatro colunas — **To do**, **Doing**, **Revision** e
-**Done**. Quem cria a equipe é o **master**: só ele cria, edita e exclui tasks e move tasks para
-"Done". Os demais membros movem as tasks entre as outras colunas.
+**Done**. Quem cria a equipe é o **master**. Qualquer membro cria, edita e exclui tasks (com
+qualquer membro como responsável) e as move entre colunas; só o master move tasks para "Done" e
+gerencia a equipe.
 
 Consome uma API REST em Spring Boot (JWT stateless, 2FA por e-mail, convites e notificações).
 
@@ -159,10 +160,25 @@ para `/login?returnUrl=...`. Se o backend estiver fora do ar, a sessão é manti
 - Os dois esperam a restauração da sessão (`auth.whenReady()`) antes de decidir.
 - O `returnUrl` é validado (`safeReturnUrl`) para só aceitar caminhos internos.
 
-### Permissões
+### Permissões (regras de negócio)
 
-O usuário é master se `team.masterId === me.id`. As ações de master ficam escondidas para os
-demais, mas o front trata o **403** mesmo assim — o backend é a fonte da verdade.
+O usuário é master se `team.masterId === me.id`.
+
+| Ação                                                      | Membro | Master |
+| --------------------------------------------------------- | :----: | :----: |
+| Ver o board e as tasks                                    |   ✔    |   ✔    |
+| Criar, editar e excluir tasks (exclusão com confirmação)  |   ✔    |   ✔    |
+| Escolher qualquer membro da equipe como responsável       |   ✔    |   ✔    |
+| Mover tasks entre "To do", "Doing" e "Revision"           |   ✔    |   ✔    |
+| Mover tasks para "Done" (seletor e drag and drop)         |        |   ✔    |
+| Renomear e excluir a equipe, convidar e cancelar convites |        |   ✔    |
+| Tornar outro membro master e remover membros              |        |   ✔    |
+| Sair da equipe                                            |   ✔    |   ¹    |
+
+¹ O master precisa transferir o papel antes de sair.
+
+As ações de master ficam escondidas (ou desabilitadas) para os demais, mas o front trata o **403**
+mesmo assim — o backend é a fonte da verdade.
 
 ### Board
 
