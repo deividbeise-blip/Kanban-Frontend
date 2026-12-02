@@ -12,6 +12,10 @@
           Nova Issue
         </a>
       }
+      <a appButton variant="field" [routerLink]="['/teams', teamId, 'settings']">
+        <app-icon name="settings" [size]="18" />
+        Configurações
+      </a>
       <a appButton variant="field" routerLink="/teams">
         <app-icon name="switch" [size]="18" />
         Alternar equipe
