@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { Icon } from '../../components/icon/icon';
 import { Logo } from '../../components/logo/logo';
+import { NotificationBell } from '../../components/notification-bell/notification-bell';
 import { AuthService } from '../../core/auth/auth.service';
 
 /**
@@ -10,7 +11,7 @@ import { AuthService } from '../../core/auth/auth.service';
  */
 @Component({
   selector: 'app-app-layout',
-  imports: [RouterOutlet, RouterLink, Icon, Logo],
+  imports: [RouterOutlet, RouterLink, Icon, Logo, NotificationBell],
   templateUrl: './app-layout.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
