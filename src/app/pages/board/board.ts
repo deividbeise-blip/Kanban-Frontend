@@ -1,6 +1,7 @@
 import { CdkDrag, CdkDragDrop, CdkDropList, CdkDropListGroup } from '@angular/cdk/drag-drop';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom, forkJoin } from 'rxjs';
 import { Alert } from '../../components/alert/alert';
@@ -40,6 +41,7 @@ export class Board {
   private readonly tasksApi = inject(TasksApi);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly title = inject(Title);
 
   protected teamId = 0;
   protected readonly team = signal<Team | null>(null);
@@ -96,6 +98,8 @@ export class Board {
       }
       this.team.set(team);
       this.tasks.set(tasks);
+      // A rota define "Board | Kanban"; com a equipe carregada, mostramos o nome dela na aba.
+      this.title.setTitle(`${team.name} | Kanban`);
     } catch (err) {
       const apiError = parseApiError(err);
       this.loadError.set(
