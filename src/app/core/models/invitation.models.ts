@@ -1,4 +1,5 @@
-export type InvitationStatus = 'PENDING' | 'ACCEPTED' | 'DECLINED';
+/** CANCELED: o master cancelou o convite antes da resposta. */
+export type InvitationStatus = 'PENDING' | 'ACCEPTED' | 'DECLINED' | 'CANCELED';
 
 export interface TeamInvitation {
   id: number;
