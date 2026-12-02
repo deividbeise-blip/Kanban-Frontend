@@ -37,15 +37,70 @@ Em desenvolvimento, as chamadas vão para `/api` e o `proxy.conf.json` repassa p
 ### Outros comandos
 
 ```bash
-pnpm build                    # build de produção em dist/
-pnpm test -- --watch=false    # testes unitários uma vez
+API_URL=https://meu-backend.com/api pnpm run build   # build de produção em dist/
+pnpm test -- --watch=false                           # testes unitários uma vez
 ```
 
-### Produção
+### URL da API por ambiente
 
-A URL da API vem de `src/environments/environment.ts` (`apiUrl`). Em produção, troque para a URL
-pública do backend (ex.: `https://api.exemplo.com/api`) ou mantenha `/api` atrás de um proxy
-reverso. Em dev, o `environment.development.ts` substitui esse arquivo automaticamente.
+- **Desenvolvimento** (`ng serve`, testes): `environment.development.ts` usa `/api`, repassado
+  para `http://localhost:8080` pelo `proxy.conf.json`.
+- **Produção** (`pnpm run build`): antes do `ng build`, o script `scripts/set-env.mjs` gera
+  `src/environments/environment.production.ts` a partir da variável de ambiente **`API_URL`**.
+  Esse arquivo é gerado a cada build e não é versionado (está no `.gitignore`).
+- Sem `API_URL` (ou com uma URL inválida), o build de produção **falha** com uma mensagem
+  explicando o que definir, em vez de publicar um app apontando para o endereço errado.
+
+## Deploy na Vercel
+
+O `vercel.json` já traz tudo o que a Vercel precisa: comandos, pasta de saída, rewrite de SPA
+(F5 em `/teams/1` ou o link `/reset-password?token=...` abrem o app em vez de dar 404),
+cabeçalhos de segurança e cache.
+
+### Configurações do projeto
+
+Ao importar o repositório (Add New > Project), em **Build and Output Settings**:
+
+| Campo            | Valor                                                     |
+| ---------------- | --------------------------------------------------------- |
+| Framework Preset | `Other`                                                   |
+| Root Directory   | `./` (raiz do repositório)                                |
+| Build Command    | `npx --yes pnpm@12.9.1 run build` (já vem do vercel.json) |
+| Output Directory | `dist/kanban-frontend/browser` (já vem do vercel.json)    |
+| Install Command  | `npx --yes pnpm@12.9.1 install --frozen-lockfile` (idem)  |
+
+Os comandos usam o pnpm 12.9.1 fixado em `package.json` (`packageManager`), e não o pnpm padrão
+da Vercel, porque a autorização de scripts de instalação (`allowBuilds` em
+`pnpm-workspace.yaml`) é do formato do pnpm 12. Ao atualizar o pnpm, troque a versão nos três
+lugares. Em **Node.js Version**, use **24.x** (o `engines.node` do `package.json` já pede 24).
+
+### Variável de ambiente `API_URL`
+
+Em **Settings > Environment Variables**, crie:
+
+| Nome      | Valor (exemplo)                           | Ambientes            |
+| --------- | ----------------------------------------- | -------------------- |
+| `API_URL` | `https://kanban-backend.onrender.com/api` | Production e Preview |
+
+É a URL pública da API, **com** o `/api` no final e **sem** barra final. Ela é lida no build: depois
+de mudá-la, faça um **Redeploy** para valer. Não é segredo (vai no JavaScript público do app),
+então não coloque nela tokens ou senhas.
+
+### O que o backend precisa liberar
+
+O front e o backend ficam em domínios diferentes, então no backend (Render/Railway):
+
+- **`CORS_ALLOWED_ORIGINS`**: incluir o domínio da Vercel, ex.: `https://kanban.vercel.app`
+  (sem barra final). Sem isso, o navegador bloqueia todas as chamadas à API.
+- **`FRONTEND_URL`**: usar esse mesmo domínio, ex.: `https://kanban.vercel.app`, para o link de
+  redefinição de senha enviado por e-mail apontar para o front publicado.
+
+### Testar localmente como na Vercel
+
+```bash
+API_URL=http://localhost:8080/api pnpm run build
+npx serve -s dist/kanban-frontend/browser    # -s = fallback para index.html, como o rewrite
+```
 
 ## Estrutura de pastas
 
@@ -64,7 +119,7 @@ src/
 │   ├── components/          # peças reutilizáveis (botão, campos, card de vidro, sino, task card...)
 │   ├── layouts/             # AuthLayout (fundo animado) e AppLayout (cabeçalho)
 │   └── pages/               # uma pasta por tela
-├── environments/            # URL da API por ambiente
+├── environments/            # URL da API por ambiente (produção gerada por scripts/set-env.mjs)
 ├── testing/                 # helpers de teste
 └── styles.css               # Tailwind + tokens de design
 ```

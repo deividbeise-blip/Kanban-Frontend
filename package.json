@@ -4,12 +4,16 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "node scripts/set-env.mjs && ng build --configuration production",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
   "private": true,
   "packageManager": "pnpm@12.9.1",
+  "engines": {
+    "node": "^24.15.0",
+    "pnpm": "^12.9.1"
+  },
   "dependencies": {
     "@angular/cdk": "~22.2.7",
     "@angular/common": "^22.2.0",
