@@ -6,12 +6,10 @@
     </div>
 
     <div class="flex flex-wrap items-center gap-3">
-      @if (isMaster()) {
-        <a appButton variant="light" [routerLink]="['/teams', teamId, 'tasks', 'new']">
-          <app-icon name="plus" [size]="18" />
-          Nova Issue
-        </a>
-      }
+      <a appButton variant="light" [routerLink]="['/teams', teamId, 'tasks', 'new']">
+        <app-icon name="plus" [size]="18" />
+        Nova Issue
+      </a>
       <a appButton variant="field" [routerLink]="['/teams', teamId, 'settings']">
         <app-icon name="settings" [size]="18" />
         Configurações
@@ -56,12 +54,8 @@
   } @else {
     @if (tasks().length === 0) {
       <app-alert kind="info" class="mb-4">
-        Esta equipe ainda não tem tasks.
-        @if (isMaster()) {
-          Clique em <strong>Nova Issue</strong> para criar a primeira.
-        } @else {
-          Quando o master criar uma task, ela aparece aqui.
-        }
+        Esta equipe ainda não tem tasks. Clique em <strong>Nova Issue</strong> para criar a
+        primeira.
       </app-alert>
     }
 
