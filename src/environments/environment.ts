@@ -1,9 +1,11 @@
 /**
- * Configuração de produção (usada pelo `ng build`).
- * Em produção, troque `apiUrl` pela URL pública do backend
- * (ex.: 'https://api.meukanban.com/api') ou mantenha '/api' se houver um proxy reverso.
+ * Formato base do environment. Este arquivo é sempre substituído no build
+ * (fileReplacements em angular.json):
+ * - `ng serve` / testes -> environment.development.ts ('/api' via proxy.conf.json);
+ * - `pnpm run build`    -> environment.production.ts, gerado por scripts/set-env.mjs
+ *                          a partir da variável de ambiente API_URL (não versionado).
  */
 export const environment = {
-  production: true,
+  production: false,
   apiUrl: '/api',
 };
