@@ -7,6 +7,22 @@
     </a>
   </div>
 
+  @if (notice(); as message) {
+    <app-alert [kind]="message.kind" class="mb-6">
+      <div class="flex items-start justify-between gap-3">
+        <p>{{ message.text }}</p>
+        <button
+          type="button"
+          class="shrink-0 cursor-pointer rounded"
+          aria-label="Fechar aviso"
+          (click)="notice.set(null)"
+        >
+          <app-icon name="close" [size]="16" />
+        </button>
+      </div>
+    </app-alert>
+  }
+
   @if (loading()) {
     <div class="flex justify-center py-16 text-accent">
       <app-spinner [size]="32" label="Carregando equipes..." />
