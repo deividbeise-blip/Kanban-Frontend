@@ -1,0 +1,40 @@
+<label [for]="id" class="mb-1.5 block text-sm font-medium text-white">{{ label() }}</label>
+
+@if (multiline()) {
+  <textarea
+    [id]="id"
+    [rows]="rows()"
+    [class]="inputClasses() + ' resize-y'"
+    [value]="value()"
+    [disabled]="disabled()"
+    [placeholder]="placeholder()"
+    [attr.maxlength]="maxlength() ?? null"
+    [attr.aria-invalid]="error() ? 'true' : null"
+    [attr.aria-describedby]="describedBy()"
+    (input)="handleInput($event)"
+    (blur)="handleBlur()"
+  ></textarea>
+} @else {
+  <input
+    [id]="id"
+    [type]="type()"
+    [class]="inputClasses()"
+    [value]="value()"
+    [disabled]="disabled()"
+    [placeholder]="placeholder()"
+    [attr.autocomplete]="autocomplete() ?? null"
+    [attr.inputmode]="inputmode() ?? null"
+    [attr.maxlength]="maxlength() ?? null"
+    [attr.aria-invalid]="error() ? 'true' : null"
+    [attr.aria-describedby]="describedBy()"
+    (input)="handleInput($event)"
+    (blur)="handleBlur()"
+  />
+}
+
+@if (hint()) {
+  <p [id]="hintId" class="mt-1 text-xs text-white/70">{{ hint() }}</p>
+}
+@if (error()) {
+  <p [id]="errorId" class="mt-1 text-sm font-medium text-red-300">{{ error() }}</p>
+}

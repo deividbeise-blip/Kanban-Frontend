@@ -1,3 +1,51 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+/*
+ * Tokens do design (Figma). Cada --color-x vira classes do Tailwind:
+ * bg-x, text-x, border-x, ring-x... Ex.: --color-neon-pink -> bg-neon-pink.
+ * "static" garante que todas as variáveis existam em :root, mesmo sem classe usando,
+ * para o CSS dos componentes poder usar var(--color-x).
+ */
+@theme static {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  /* Logo "Kanban": serif itálico em negrito */
+  --font-logo: Georgia, 'Times New Roman', Times, serif;
+
+  /* Autenticação */
+  --color-night: #030307;
+  --color-neon-cyan: #06ffff;
+  --color-neon-pink: #ef74f8;
+  --color-glass-purple: #6a04b8;
+  --color-field: #d9d9d9;
+  --color-google: #141417;
+
+  /* App */
+  --color-accent: #0d99ff;
+  --color-bell: #0000ff;
+  --color-badge: #ff3300;
+  --color-task: #0e1a3a;
+  --color-panel: #0a1430;
+  --color-panel-field: #15244d;
+  --color-frame: #3d7bff;
+
+  /* Colunas do board */
+  --color-col-todo: #001530;
+  --color-col-doing: #03179a;
+  --color-col-revision: #001cd4;
+  --color-col-done: #154fff;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-night font-sans text-white antialiased;
+  }
+
+  /* Foco sempre visível para quem navega pelo teclado */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-neon-cyan;
+  }
+}
