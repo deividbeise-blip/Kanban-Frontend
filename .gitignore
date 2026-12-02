@@ -42,3 +42,6 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Environment de produção gerado no build por scripts/set-env.mjs (a partir de API_URL)
+/src/environments/environment.production.ts
