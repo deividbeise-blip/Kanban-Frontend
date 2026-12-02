@@ -1,1 +1,51 @@
-<p>verify-two-factor works!</p>
+<app-glass-card highlight>
+  <header class="mb-8 text-center">
+    <app-logo />
+    <h1 class="mt-3 text-lg font-medium text-white/90">Verificação em duas etapas</h1>
+    <p class="mt-2 text-sm text-white/75">
+      Código enviado para <strong class="text-white">{{ email }}</strong>
+    </p>
+  </header>
+
+  @if (info()) {
+    <app-alert kind="info" class="mb-5">{{ info() }}</app-alert>
+  }
+  @if (error()) {
+    <app-alert kind="error" class="mb-5">{{ error() }}</app-alert>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="space-y-5">
+    <app-text-field
+      label="Código de verificação"
+      formControlName="code"
+      inputmode="numeric"
+      autocomplete="one-time-code"
+      placeholder="000000"
+      hint="O código tem 6 números e vale por poucos minutos."
+      [maxlength]="6"
+      [error]="codeError()"
+    />
+
+    <button appButton variant="text" type="submit" block [loading]="loading()">Verificar</button>
+  </form>
+
+  <div class="mt-6 flex flex-col items-center gap-3 text-sm">
+    <button
+      type="button"
+      class="link-neon cursor-pointer disabled:cursor-not-allowed disabled:text-white/60 disabled:no-underline"
+      [disabled]="secondsLeft() > 0 || resending()"
+      (click)="resend()"
+    >
+      @if (secondsLeft() > 0) {
+        Reenviar código em {{ secondsLeft() }} s
+      } @else if (resending()) {
+        Reenviando...
+      } @else {
+        Reenviar código
+      }
+    </button>
+    <a routerLink="/login" class="text-white/80 underline-offset-4 hover:underline">
+      Voltar para o login
+    </a>
+  </div>
+</app-glass-card>

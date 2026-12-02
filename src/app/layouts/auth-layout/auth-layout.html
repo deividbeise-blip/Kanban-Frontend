@@ -1,0 +1,22 @@
+<div class="relative flex min-h-svh flex-col overflow-hidden">
+  <a
+    href="#main-content"
+    class="sr-only z-50 rounded-lg bg-white px-4 py-2 font-semibold text-night focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
+  >
+    Pular para o conteúdo
+  </a>
+
+  <app-aurora-background />
+
+  <main
+    id="main-content"
+    tabindex="-1"
+    class="focus:outline-none relative z-10 flex flex-1 items-center justify-center px-4 py-12"
+  >
+    <router-outlet />
+  </main>
+
+  <footer class="relative z-10 px-6 pb-4 text-center text-sm text-white/90 sm:text-right">
+    Direitos autorais Deivid Beise {{ year }}
+  </footer>
+</div>

@@ -1,9 +1,12 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { GlassCard } from '../../components/glass-card/glass-card';
+import { Logo } from '../../components/logo/logo';
 
 @Component({
-  imports: [],
   selector: 'app-not-found',
-  styleUrl: './not-found.css',
+  imports: [RouterLink, GlassCard, Logo],
   templateUrl: './not-found.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NotFound {}

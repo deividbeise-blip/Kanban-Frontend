@@ -1,0 +1,43 @@
+<div class="flex min-h-svh flex-col bg-night">
+  <a
+    href="#main-content"
+    class="sr-only z-50 rounded-lg bg-white px-4 py-2 font-semibold text-night focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
+  >
+    Pular para o conteúdo
+  </a>
+
+  <header class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 pt-6 pb-4 sm:px-8">
+    <div aria-hidden="true"></div>
+
+    <div class="text-center">
+      <a
+        routerLink="/teams"
+        class="inline-block rounded-lg"
+        aria-label="Kanban — ir para minhas equipes"
+      >
+        <app-logo size="md" />
+      </a>
+      <p class="mt-1 text-sm text-white/80 sm:text-base">Seu organizador de tarefas</p>
+    </div>
+
+    <nav class="flex items-center justify-end gap-1 sm:gap-3" aria-label="Conta">
+      <app-notification-bell />
+
+      <button
+        type="button"
+        class="inline-flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 font-semibold text-white transition hover:text-neon-cyan hover:[text-shadow:0_0_12px_var(--color-neon-cyan)]"
+        (click)="logout()"
+      >
+        <app-icon name="logout" [size]="18" />
+        <span class="hidden sm:inline">Sair</span>
+        <span class="sr-only sm:hidden">Sair</span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="mx-4 h-px bg-white/25 sm:mx-8" aria-hidden="true"></div>
+
+  <main id="main-content" tabindex="-1" class="focus:outline-none flex-1 px-4 py-8 sm:px-8">
+    <router-outlet />
+  </main>
+</div>

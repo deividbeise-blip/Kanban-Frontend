@@ -1,1 +1,43 @@
-<p>login works!</p>
+<app-glass-card>
+  <header class="mb-8 text-center">
+    <app-logo />
+    <h1 class="mt-3 text-lg font-medium text-white/90">Entre na sua conta</h1>
+  </header>
+
+  @if (notice()) {
+    <app-alert kind="success" class="mb-5">{{ notice() }}</app-alert>
+  }
+  @if (error()) {
+    <app-alert kind="error" class="mb-5">{{ error() }}</app-alert>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="space-y-5">
+    <app-text-field
+      label="E-mail"
+      type="email"
+      formControlName="email"
+      autocomplete="email"
+      placeholder="voce@exemplo.com"
+      [maxlength]="150"
+      [error]="errorFor('email')"
+    />
+
+    <app-password-field
+      label="Senha"
+      formControlName="password"
+      autocomplete="current-password"
+      [error]="errorFor('password')"
+    />
+
+    <div class="text-right">
+      <a routerLink="/forgot-password" class="link-neon text-sm">Esqueci minha senha</a>
+    </div>
+
+    <button appButton variant="text" type="submit" block [loading]="loading()">Entrar</button>
+  </form>
+
+  <p class="mt-6 text-center text-sm text-white/80">
+    Ainda não tem conta?
+    <a routerLink="/register" class="link-neon">Cadastre-se</a>
+  </p>
+</app-glass-card>

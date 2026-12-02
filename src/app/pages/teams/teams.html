@@ -1,1 +1,54 @@
-<p>teams works!</p>
+<section class="mx-auto max-w-3xl">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <h1 class="text-2xl font-semibold">Minhas equipes</h1>
+    <a appButton variant="field" routerLink="/teams/new">
+      <app-icon name="plus" [size]="18" />
+      Criar equipe
+    </a>
+  </div>
+
+  @if (loading()) {
+    <div class="flex justify-center py-16 text-accent">
+      <app-spinner [size]="32" label="Carregando equipes..." />
+    </div>
+  } @else if (error()) {
+    <app-alert kind="error">
+      <p>{{ error() }}</p>
+      <button type="button" class="mt-2 cursor-pointer font-semibold underline" (click)="load()">
+        Tentar de novo
+      </button>
+    </app-alert>
+  } @else if (teams().length === 0) {
+    <div class="rounded-3xl border-2 border-dashed border-frame/50 bg-panel px-6 py-12 text-center">
+      <h2 class="text-lg font-semibold">Você ainda não participa de nenhuma equipe</h2>
+      <p class="mx-auto mt-2 max-w-md text-white/75">
+        Crie uma equipe para começar a organizar as tarefas, ou aguarde um convite: ele aparece no
+        sino de notificações, no topo da página.
+      </p>
+      <a appButton variant="field" routerLink="/teams/new" class="mt-6">
+        <app-icon name="plus" [size]="18" />
+        Criar minha primeira equipe
+      </a>
+    </div>
+  } @else {
+    <ul class="grid gap-4 sm:grid-cols-2">
+      @for (team of teams(); track team.id) {
+        <li>
+          <a
+            [routerLink]="['/teams', team.id]"
+            class="flex h-full items-center justify-between gap-3 rounded-2xl border border-frame/40 bg-task px-5 py-4 transition hover:border-frame hover:shadow-[0_0_20px_rgb(61_123_255/0.35)]"
+          >
+            <span class="truncate text-lg font-medium">{{ team.name }}</span>
+            @if (isMaster(team)) {
+              <span
+                class="shrink-0 rounded-full border border-neon-pink/70 bg-glass-purple/40 px-2.5 py-0.5 text-xs font-semibold text-neon-pink"
+              >
+                Master
+              </span>
+            }
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</section>

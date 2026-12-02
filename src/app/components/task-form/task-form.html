@@ -1,0 +1,48 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate class="space-y-5">
+  <app-text-field
+    label="Título"
+    formControlName="title"
+    appearance="app"
+    autocomplete="off"
+    [maxlength]="100"
+    [error]="errorFor('title')"
+  />
+
+  <app-text-field
+    label="Descrição (opcional)"
+    formControlName="description"
+    appearance="app"
+    multiline
+    [rows]="5"
+    [error]="errorFor('description')"
+  />
+
+  <div>
+    <label [for]="selectId" class="mb-1.5 block text-sm font-medium">Responsável</label>
+    <select
+      [id]="selectId"
+      formControlName="userId"
+      class="block w-full cursor-pointer rounded-xl border-2 border-frame/30 bg-panel-field px-4 py-3 text-white transition outline-none focus:border-frame"
+      [class.!border-red-400]="errorFor('userId')"
+      [attr.aria-invalid]="errorFor('userId') ? 'true' : null"
+      [attr.aria-describedby]="errorFor('userId') ? selectId + '-error' : null"
+    >
+      <option [ngValue]="null" disabled>Escolha um membro da equipe</option>
+      @for (member of members(); track member.userId) {
+        <option [ngValue]="member.userId">{{ member.userName }} ({{ member.userEmail }})</option>
+      }
+    </select>
+    @if (errorFor('userId')) {
+      <p [id]="selectId + '-error'" class="mt-1 text-sm font-medium text-red-300">
+        {{ errorFor('userId') }}
+      </p>
+    }
+  </div>
+
+  <div class="flex flex-wrap justify-end gap-3 border-t border-white/10 pt-6">
+    <button appButton variant="text" type="button" (click)="cancel.emit()">Cancelar</button>
+    <button appButton variant="light" type="submit" [loading]="loading()">
+      {{ submitLabel() }}
+    </button>
+  </div>
+</form>
