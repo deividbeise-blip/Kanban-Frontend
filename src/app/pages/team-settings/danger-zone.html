@@ -1,0 +1,28 @@
+<section
+  class="rounded-3xl border-2 border-red-400/70 bg-red-950/30 p-6 sm:p-8"
+  aria-labelledby="danger-zone-title"
+>
+  <h2 id="danger-zone-title" class="text-lg font-semibold text-red-200">Zona de perigo</h2>
+  <p class="mt-2 text-sm text-white/80">
+    Excluir a equipe apaga o board, as tasks e os convites pendentes. Essa ação não pode ser
+    desfeita.
+  </p>
+
+  <form class="mt-5 space-y-4" novalidate (submit)="submit($event)">
+    <app-text-field
+      appearance="app"
+      autocomplete="off"
+      [label]="'Para confirmar, digite o nome da equipe: ' + teamName()"
+      [formControl]="confirmation"
+    />
+    <button
+      appButton
+      variant="danger"
+      type="submit"
+      [disabled]="!canDelete()"
+      [loading]="deleting()"
+    >
+      Excluir equipe
+    </button>
+  </form>
+</section>
