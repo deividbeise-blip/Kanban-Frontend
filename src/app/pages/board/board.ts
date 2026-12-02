@@ -16,6 +16,7 @@ import { TeamsApi } from '../../core/api/teams-api';
 import { AuthService } from '../../core/auth/auth.service';
 import { Task, TaskStatus } from '../../core/models/task.models';
 import { Team } from '../../core/models/team.models';
+import { TeamAccess } from '../../core/team/team-access';
 import { isTeamMaster } from '../../core/team/team-context';
 import { BOARD_COLUMNS } from './board-columns';
 
@@ -42,6 +43,7 @@ export class Board {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly title = inject(Title);
+  private readonly teamAccess = inject(TeamAccess);
 
   protected teamId = 0;
   protected readonly team = signal<Team | null>(null);
@@ -93,7 +95,8 @@ export class Board {
         }),
       );
       if (!team) {
-        this.loadError.set('Equipe não encontrada ou você não faz parte dela.');
+        // A equipe sumiu de /teams/mine: o usuário foi removido (ou ela foi excluída).
+        await this.teamAccess.lostAccess();
         return;
       }
       this.team.set(team);
@@ -101,10 +104,11 @@ export class Board {
       // A rota define "Board | Kanban"; com a equipe carregada, mostramos o nome dela na aba.
       this.title.setTitle(`${team.name} | Kanban`);
     } catch (err) {
-      const apiError = parseApiError(err);
-      this.loadError.set(
-        apiError.status === 403 ? 'Você não faz parte desta equipe.' : apiError.message,
-      );
+      if (this.teamAccess.isForbidden(err)) {
+        await this.teamAccess.lostAccess();
+        return;
+      }
+      this.loadError.set(parseApiError(err).message);
     } finally {
       this.loading.set(false);
     }
@@ -115,6 +119,11 @@ export class Board {
     try {
       this.tasks.set(await firstValueFrom(this.tasksApi.byTeam(this.teamId)));
     } catch (err) {
+      // 403 ao ler as tasks: o usuário foi removido da equipe enquanto estava no board.
+      if (this.teamAccess.isForbidden(err)) {
+        await this.teamAccess.lostAccess();
+        return;
+      }
       this.actionError.set(parseApiError(err).message);
     }
   }
