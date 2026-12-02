@@ -61,9 +61,14 @@
       </app-alert>
     }
 
+    <p id="board-instructions" class="sr-only">
+      Arraste os cards entre as colunas para mudar o status. Pelo teclado, use o seletor de status
+      de cada card.
+    </p>
+
     <!-- 1 coluna no celular, 2 no tablet, 4 em telas largas.
          cdkDropListGroup: liga as 4 listas para os cards poderem passar de uma para outra -->
-    <div class="pb-4">
+    <div class="pb-4" aria-describedby="board-instructions">
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4" cdkDropListGroup>
         @for (column of columns(); track column.status) {
           <section
