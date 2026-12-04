@@ -12,8 +12,7 @@ import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { Alert } from '../../components/alert/alert';
 import { Button } from '../../components/button/button';
-import { GlassCard } from '../../components/glass-card/glass-card';
-import { Logo } from '../../components/logo/logo';
+import { AuthCard } from '../../components/auth-card/auth-card';
 import { TextField } from '../../components/text-field/text-field';
 import { AuthApi } from '../../core/api/auth-api';
 import { parseApiError } from '../../core/api/api-error';
@@ -33,7 +32,7 @@ const RESEND_COOLDOWN_SECONDS = 60;
 
 @Component({
   selector: 'app-verify-two-factor',
-  imports: [ReactiveFormsModule, RouterLink, Alert, Button, GlassCard, Logo, TextField],
+  imports: [ReactiveFormsModule, RouterLink, Alert, Button, AuthCard, TextField],
   templateUrl: './verify-two-factor.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

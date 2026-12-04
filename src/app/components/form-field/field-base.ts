@@ -10,8 +10,29 @@ const INPUT_BASE =
   'block w-full rounded-xl px-4 py-3 text-base transition outline-none ' +
   'disabled:cursor-not-allowed disabled:opacity-60 border-2';
 
+/** Cores de label, dica e erro: claras no painel escuro do app, escuras no card branco. */
+const TEXT_COLORS: Record<
+  FieldAppearance,
+  { label: string; hint: string; error: string; invalid: string }
+> = {
+  auth: {
+    label: 'text-ink',
+    hint: 'text-ink-muted',
+    error: 'text-rose-700 auth-dark:text-rose-300',
+    invalid: '!border-rose-600',
+  },
+  app: {
+    label: 'text-white',
+    hint: 'text-white/70',
+    error: 'text-red-300',
+    invalid: '!border-red-400',
+  },
+};
+
 const APPEARANCES: Record<FieldAppearance, string> = {
-  auth: 'bg-field text-night placeholder:text-night/50 border-transparent focus:border-neon-cyan',
+  auth:
+    'bg-auth-field text-ink placeholder:text-placeholder border-line focus:border-brand ' +
+    'focus:ring-4 focus:ring-brand/15',
   app: 'bg-panel-field text-white placeholder:text-white/40 border-frame/30 focus:border-frame',
 };
 
@@ -48,9 +69,11 @@ export abstract class FieldBase implements ControlValueAccessor {
     return ids.filter(Boolean).join(' ') || null;
   });
 
+  protected readonly colors = computed(() => TEXT_COLORS[this.appearance()]);
+
   protected readonly inputClasses = computed(
     () =>
-      `${INPUT_BASE} ${APPEARANCES[this.appearance()]} ${this.error() ? '!border-red-400' : ''}`,
+      `${INPUT_BASE} ${APPEARANCES[this.appearance()]} ${this.error() ? this.colors().invalid : ''}`,
   );
 
   private onChange: (value: string) => void = () => {};

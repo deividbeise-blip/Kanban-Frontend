@@ -1,0 +1,100 @@
+/*
+ * Painel azul-marinho com luzes suaves (estáticas) e uma prévia de board.
+ * Animações: só transform/opacity, lentas, e desligadas com prefers-reduced-motion.
+ */
+:host {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(circle at 15% 15%, rgb(37 99 235 / 0.45), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgb(16 185 129 / 0.22), transparent 40%),
+    var(--color-brand-deep);
+}
+
+/* Malha de pontos bem discreta, para dar textura */
+:host::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+
+.preview {
+  border-radius: 1rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: rgb(255 255 255 / 0.06);
+  padding: 1rem;
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6);
+  animation: float 7s ease-in-out infinite alternate;
+}
+
+.preview-card {
+  border-radius: 0.5rem;
+  background: #fff;
+  padding: 0.625rem;
+  box-shadow: 0 2px 6px rgb(15 23 42 / 0.25);
+}
+
+/* Lugar vazio onde o card em movimento "pousa" nas colunas 2 e 3 */
+.slot {
+  height: 2.75rem;
+  border-radius: 0.5rem;
+  border: 1px dashed rgb(255 255 255 / 0.25);
+}
+
+/*
+ * O card anda da coluna 1 para a 2 e depois para a 3, e recomeça.
+ * As colunas têm a mesma largura do card e 0.75rem de espaço entre elas,
+ * então cada passo é "100% da largura + 0.75rem".
+ */
+.mover {
+  animation: travel 12s ease-in-out infinite;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(-6px);
+  }
+  to {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes travel {
+  0%,
+  5% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  10%,
+  25% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  35%,
+  55% {
+    transform: translateX(calc(100% + 0.75rem));
+    opacity: 1;
+  }
+  65%,
+  85% {
+    transform: translateX(calc(200% + 1.5rem));
+    opacity: 1;
+  }
+  95%,
+  100% {
+    transform: translateX(calc(200% + 1.5rem));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview,
+  .mover {
+    animation: none;
+  }
+}

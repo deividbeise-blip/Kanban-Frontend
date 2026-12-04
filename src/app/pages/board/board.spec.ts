@@ -100,6 +100,18 @@ describe('Board', () => {
     expect(doneOption(master.el).disabled).toBe(false);
   });
 
+  it('keeps the column title outside the scrollable task list', async () => {
+    setup(1);
+    const { el } = await render();
+    const column = el.querySelector('[data-testid="column-todo"]')!;
+    const list = column.querySelector('[data-testid="dropzone-todo"]')!;
+
+    // A lista (cdkDropList) é o elemento que rola; o título fica fora dela, fixo.
+    expect(list.classList).toContain('board-dropzone');
+    expect(list.contains(column.querySelector('h2'))).toBe(false);
+    expect(list.querySelectorAll('app-task-card').length).toBe(1);
+  });
+
   it('moves a task with PATCH and reloads the list', async () => {
     setup(2);
     const { fixture, el } = await render();
