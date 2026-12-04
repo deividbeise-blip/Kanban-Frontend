@@ -48,10 +48,35 @@
   --color-ink: #0f172a;
   --color-ink-muted: #475569;
   --color-line: #cbd5e1;
+  /* Fundo do card e dos campos, e cor do placeholder (trocam no tema escuro) */
+  --color-surface: #ffffff;
+  --color-auth-field: #ffffff;
+  --color-placeholder: #64748b;
   --color-sun: #f59e0b;
   --color-mint: #10b981;
   --color-rose: #f43f5e;
 }
+
+/*
+ * Tema escuro das telas de autenticação (botão sol/lua no canto superior direito).
+ * As classes do Tailwind usam var(--color-x), então basta redefinir as variáveis do lado
+ * do formulário. O painel azul da esquerda não usa nenhuma delas e fica igual.
+ * Contraste (WCAG) no escuro: ink/surface 14.1:1, ink-muted/surface 6.8:1,
+ * links (brand-strong)/surface 9.6:1, placeholder/campo 6.4:1.
+ */
+.auth-dark {
+  --color-paper: #070d1c;
+  --color-surface: #111a2e;
+  --color-auth-field: #0b1323;
+  --color-placeholder: #8b98ad;
+  --color-ink: #e2e8f0;
+  --color-ink-muted: #94a3b8;
+  --color-line: #2a3650;
+  --color-brand-strong: #93c5fd;
+}
+
+/* Variante para os poucos ajustes que não são tokens: auth-dark:bg-rose-950/40 etc. */
+@custom-variant auth-dark (&:where(.auth-dark, .auth-dark *));
 
 @layer base {
   html {
@@ -138,6 +163,12 @@
 }
 
 /* Tema claro das telas de autenticação: foco visível em azul (o ciano some no branco) */
+.auth-theme {
+  color-scheme: light;
+}
+.auth-dark {
+  color-scheme: dark;
+}
 .auth-theme :focus-visible {
   outline-color: var(--color-brand-strong);
 }

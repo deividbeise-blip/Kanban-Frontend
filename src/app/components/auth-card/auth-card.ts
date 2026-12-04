@@ -10,7 +10,7 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@an
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class:
-      'block w-full max-w-md rounded-2xl border border-line bg-white p-6 text-ink ' +
+      'block w-full max-w-md rounded-2xl border border-line bg-surface p-6 text-ink ' +
       'shadow-[0_24px_60px_-24px_rgb(15_23_42/0.35)] sm:p-10',
     '[class.border-t-4]': 'highlight()',
     '[class.border-t-brand]': 'highlight()',

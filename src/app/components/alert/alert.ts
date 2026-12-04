@@ -11,9 +11,15 @@ const KINDS: Record<AlertTone, Record<AlertKind, string>> = {
     info: 'border-accent/70 bg-sky-950/60 text-sky-100',
   },
   light: {
-    error: 'border-rose-300 bg-rose-50 text-rose-800',
-    success: 'border-emerald-300 bg-emerald-50 text-emerald-800',
-    info: 'border-blue-200 bg-blue-50 text-blue-800',
+    error:
+      'border-rose-300 bg-rose-50 text-rose-800 ' +
+      'auth-dark:border-rose-500/40 auth-dark:bg-rose-950/40 auth-dark:text-rose-200',
+    success:
+      'border-emerald-300 bg-emerald-50 text-emerald-800 ' +
+      'auth-dark:border-emerald-500/40 auth-dark:bg-emerald-950/40 auth-dark:text-emerald-200',
+    info:
+      'border-blue-200 bg-blue-50 text-blue-800 ' +
+      'auth-dark:border-blue-400/30 auth-dark:bg-blue-950/50 auth-dark:text-blue-200',
   },
 };
 

@@ -18,7 +18,7 @@ const TEXT_COLORS: Record<
   auth: {
     label: 'text-ink',
     hint: 'text-ink-muted',
-    error: 'text-rose-700',
+    error: 'text-rose-700 auth-dark:text-rose-300',
     invalid: '!border-rose-600',
   },
   app: {
@@ -31,7 +31,7 @@ const TEXT_COLORS: Record<
 
 const APPEARANCES: Record<FieldAppearance, string> = {
   auth:
-    'bg-white text-ink placeholder:text-slate-500 border-line focus:border-brand ' +
+    'bg-auth-field text-ink placeholder:text-placeholder border-line focus:border-brand ' +
     'focus:ring-4 focus:ring-brand/15',
   app: 'bg-panel-field text-white placeholder:text-white/40 border-frame/30 focus:border-frame',
 };

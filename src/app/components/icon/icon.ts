@@ -11,7 +11,9 @@ export type IconName =
   | 'edit'
   | 'trash'
   | 'check'
-  | 'settings';
+  | 'settings'
+  | 'sun'
+  | 'moon';
 
 /**
  * Ícones SVG em linha (sem biblioteca externa). Herdam a cor do texto (currentColor).
