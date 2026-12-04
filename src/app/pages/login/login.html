@@ -1,14 +1,13 @@
-<app-glass-card>
-  <header class="mb-8 text-center">
-    <app-logo />
-    <h1 class="mt-3 text-lg font-medium text-white/90">Entre na sua conta</h1>
+<app-auth-card>
+  <header class="mb-6 text-center">
+    <h1 class="text-2xl font-semibold text-ink">Entre na sua conta</h1>
   </header>
 
   @if (notice()) {
-    <app-alert kind="success" class="mb-5">{{ notice() }}</app-alert>
+    <app-alert tone="light" kind="success" class="mb-5">{{ notice() }}</app-alert>
   }
   @if (error()) {
-    <app-alert kind="error" class="mb-5">{{ error() }}</app-alert>
+    <app-alert tone="light" kind="error" class="mb-5">{{ error() }}</app-alert>
   }
 
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="space-y-5">
@@ -30,14 +29,20 @@
     />
 
     <div class="text-right">
-      <a routerLink="/forgot-password" class="link-neon text-sm">Esqueci minha senha</a>
+      <a routerLink="/forgot-password" class="link-brand text-sm">Esqueci minha senha</a>
     </div>
 
-    <button appButton variant="text" type="submit" block [loading]="loading()">Entrar</button>
+    <button appButton variant="primary" type="submit" block [loading]="loading()">Entrar</button>
   </form>
 
-  <p class="mt-6 text-center text-sm text-white/80">
+  <!--
+    Espaço reservado para o futuro botão "Entrar com Google" (ainda não implementado).
+    Quando existir, entra aqui com um separador "ou" acima dele.
+  -->
+  <div data-slot="social-sign-in"></div>
+
+  <p class="mt-6 text-center text-sm text-ink-muted">
     Ainda não tem conta?
-    <a routerLink="/register" class="link-neon">Cadastre-se</a>
+    <a routerLink="/register" class="link-brand">Cadastre-se</a>
   </p>
-</app-glass-card>
+</app-auth-card>

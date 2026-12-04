@@ -1,17 +1,6 @@
-<app-glass-card class="text-center">
-  <app-logo />
-  <p
-    class="mt-6 font-logo text-7xl font-bold text-neon-cyan [text-shadow:0_0_24px_var(--color-neon-cyan)]"
-    aria-hidden="true"
-  >
-    404
-  </p>
-  <h1 class="mt-4 text-2xl font-semibold">Página não encontrada</h1>
-  <p class="mt-2 text-white/80">O endereço que você tentou abrir não existe ou foi movido.</p>
-  <a
-    routerLink="/"
-    class="mt-8 inline-flex rounded-xl bg-field px-5 py-2.5 font-semibold text-night transition hover:bg-white hover:shadow-[0_0_18px_rgb(239_116_248/0.6)]"
-  >
-    Voltar para o início
-  </a>
-</app-glass-card>
+<app-auth-card class="text-center">
+  <p class="text-7xl font-bold text-brand" aria-hidden="true">404</p>
+  <h1 class="mt-4 text-2xl font-semibold text-ink">Página não encontrada</h1>
+  <p class="mt-2 text-ink-muted">O endereço que você tentou abrir não existe ou foi movido.</p>
+  <a appButton variant="primary" routerLink="/" class="mt-8">Voltar para o início</a>
+</app-auth-card>

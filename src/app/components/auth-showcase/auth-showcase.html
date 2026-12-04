@@ -1,0 +1,44 @@
+<div
+  class="relative mx-auto flex h-full max-w-xl flex-col justify-center gap-3 px-6 py-6 sm:py-8 lg:gap-6 lg:px-12 lg:py-16"
+>
+  <app-logo />
+
+  <p class="text-lg leading-snug font-semibold text-white sm:text-xl lg:text-3xl">
+    Organize as tarefas da sua equipe em um só lugar.
+  </p>
+  <p class="hidden text-base text-blue-100 lg:block">
+    Crie equipes, distribua tarefas e acompanhe cada etapa, do “To do” ao “Done”.
+  </p>
+
+  <!-- Prévia de um board: só decoração, escondida no celular e dos leitores de tela -->
+  <div class="preview mt-4 hidden lg:block" aria-hidden="true">
+    <div class="grid grid-cols-3 gap-3">
+      @for (column of columns; track column.title; let first = $first) {
+        <div class="min-w-0">
+          <p class="mb-2 text-xs font-semibold tracking-wide text-blue-100/80 uppercase">
+            {{ column.title }}
+          </p>
+          <div class="space-y-2">
+            @if (first) {
+              <!-- Card que "anda" de coluna em coluna -->
+              <div class="mover relative z-10">
+                <div class="preview-card ring-2 ring-sun/60">
+                  <span class="block h-2 w-4/5 rounded bg-slate-300"></span>
+                  <span class="mt-2 block h-2 w-8 rounded-full bg-rose"></span>
+                </div>
+              </div>
+            } @else {
+              <div class="slot"></div>
+            }
+            @for (width of column.cards; track $index) {
+              <div class="preview-card">
+                <span class="block h-2 rounded bg-slate-300" [class]="width"></span>
+                <span class="mt-2 block h-2 w-8 rounded-full" [class]="column.tag"></span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

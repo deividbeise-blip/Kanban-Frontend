@@ -4,8 +4,7 @@ import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { Alert } from '../../components/alert/alert';
 import { Button } from '../../components/button/button';
-import { GlassCard } from '../../components/glass-card/glass-card';
-import { Logo } from '../../components/logo/logo';
+import { AuthCard } from '../../components/auth-card/auth-card';
 import { TextField } from '../../components/text-field/text-field';
 import { AuthApi } from '../../core/api/auth-api';
 import { parseApiError } from '../../core/api/api-error';
@@ -13,7 +12,7 @@ import { errorMessage, focusFirstInvalid } from '../../core/forms/form-errors';
 
 @Component({
   selector: 'app-forgot-password',
-  imports: [ReactiveFormsModule, RouterLink, Alert, Button, GlassCard, Logo, TextField],
+  imports: [ReactiveFormsModule, RouterLink, Alert, Button, AuthCard, TextField],
   templateUrl: './forgot-password.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

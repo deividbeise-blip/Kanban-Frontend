@@ -1,17 +1,16 @@
-<app-glass-card highlight>
-  <header class="mb-8 text-center">
-    <app-logo />
-    <h1 class="mt-3 text-lg font-medium text-white/90">Verificação em duas etapas</h1>
-    <p class="mt-2 text-sm text-white/75">
-      Código enviado para <strong class="text-white">{{ email }}</strong>
+<app-auth-card highlight>
+  <header class="mb-6 text-center">
+    <h1 class="text-2xl font-semibold text-ink">Verificação em duas etapas</h1>
+    <p class="mt-2 text-sm text-ink-muted">
+      Código enviado para <strong class="text-ink">{{ email }}</strong>
     </p>
   </header>
 
   @if (info()) {
-    <app-alert kind="info" class="mb-5">{{ info() }}</app-alert>
+    <app-alert tone="light" kind="info" class="mb-5">{{ info() }}</app-alert>
   }
   @if (error()) {
-    <app-alert kind="error" class="mb-5">{{ error() }}</app-alert>
+    <app-alert tone="light" kind="error" class="mb-5">{{ error() }}</app-alert>
   }
 
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="space-y-5">
@@ -26,13 +25,13 @@
       [error]="codeError()"
     />
 
-    <button appButton variant="text" type="submit" block [loading]="loading()">Verificar</button>
+    <button appButton variant="primary" type="submit" block [loading]="loading()">Verificar</button>
   </form>
 
   <div class="mt-6 flex flex-col items-center gap-3 text-sm">
     <button
       type="button"
-      class="link-neon cursor-pointer disabled:cursor-not-allowed disabled:text-white/60 disabled:no-underline"
+      class="link-brand cursor-pointer disabled:cursor-not-allowed disabled:text-ink-muted disabled:no-underline"
       [disabled]="secondsLeft() > 0 || resending()"
       (click)="resend()"
     >
@@ -44,8 +43,8 @@
         Reenviar código
       }
     </button>
-    <a routerLink="/login" class="text-white/80 underline-offset-4 hover:underline">
+    <a routerLink="/login" class="text-ink-muted underline-offset-4 hover:underline">
       Voltar para o login
     </a>
   </div>
-</app-glass-card>
+</app-auth-card>

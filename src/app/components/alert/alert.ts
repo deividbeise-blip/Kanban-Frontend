@@ -1,11 +1,20 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 export type AlertKind = 'error' | 'success' | 'info';
+/** dark: telas do app (fundo escuro). light: telas de autenticação (card branco). */
+export type AlertTone = 'dark' | 'light';
 
-const KINDS: Record<AlertKind, string> = {
-  error: 'border-red-400/70 bg-red-950/60 text-red-100',
-  success: 'border-emerald-400/70 bg-emerald-950/60 text-emerald-100',
-  info: 'border-accent/70 bg-sky-950/60 text-sky-100',
+const KINDS: Record<AlertTone, Record<AlertKind, string>> = {
+  dark: {
+    error: 'border-red-400/70 bg-red-950/60 text-red-100',
+    success: 'border-emerald-400/70 bg-emerald-950/60 text-emerald-100',
+    info: 'border-accent/70 bg-sky-950/60 text-sky-100',
+  },
+  light: {
+    error: 'border-rose-300 bg-rose-50 text-rose-800',
+    success: 'border-emerald-300 bg-emerald-50 text-emerald-800',
+    info: 'border-blue-200 bg-blue-50 text-blue-800',
+  },
 };
 
 /**
@@ -17,11 +26,12 @@ const KINDS: Record<AlertKind, string> = {
   template: `<ng-content />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    '[class]': "'block rounded-xl border px-4 py-3 text-sm ' + kinds[kind()]",
+    '[class]': "'block rounded-xl border px-4 py-3 text-sm ' + kinds[tone()][kind()]",
     '[attr.role]': "kind() === 'error' ? 'alert' : 'status'",
   },
 })
 export class Alert {
   readonly kind = input<AlertKind>('error');
+  readonly tone = input<AlertTone>('dark');
   protected readonly kinds = KINDS;
 }

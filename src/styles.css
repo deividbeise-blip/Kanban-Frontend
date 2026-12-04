@@ -33,6 +33,24 @@
   --color-col-doing: #03179a;
   --color-col-revision: #001cd4;
   --color-col-done: #154fff;
+
+  /*
+   * Telas de autenticação (tema claro "oceano"): painel azul-marinho com a apresentação,
+   * área clara com o card branco do formulário e azul como cor de ação.
+   * Contraste (WCAG): ink/branco 17.9:1, ink-muted/branco 7.6:1, branco/brand 5.2:1,
+   * brand-strong/branco 6.7:1.
+   */
+  --color-brand: #2563eb;
+  --color-brand-strong: #1d4ed8;
+  --color-brand-deep: #0b1e4a;
+  --color-brand-soft: #dbeafe;
+  --color-paper: #f1f5f9;
+  --color-ink: #0f172a;
+  --color-ink-muted: #475569;
+  --color-line: #cbd5e1;
+  --color-sun: #f59e0b;
+  --color-mint: #10b981;
+  --color-rose: #f43f5e;
 }
 
 @layer base {
@@ -53,6 +71,11 @@
 /* Link de texto com a cor neon (ex.: "Esqueci minha senha", "Cadastre-se") */
 @utility link-neon {
   @apply rounded font-semibold text-neon-cyan underline-offset-4 hover:underline;
+}
+
+/* Link das telas de autenticação (tema claro) */
+@utility link-brand {
+  @apply rounded font-semibold text-brand-strong underline-offset-4 hover:underline;
 }
 
 /*
@@ -84,4 +107,9 @@
   .cdk-drag-preview {
     @apply rotate-0;
   }
+}
+
+/* Tema claro das telas de autenticação: foco visível em azul (o ciano some no branco) */
+.auth-theme :focus-visible {
+  outline-color: var(--color-brand-strong);
 }
