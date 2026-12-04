@@ -4,8 +4,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Alert } from '../../components/alert/alert';
 import { Button } from '../../components/button/button';
-import { GlassCard } from '../../components/glass-card/glass-card';
-import { Logo } from '../../components/logo/logo';
+import { AuthCard } from '../../components/auth-card/auth-card';
 import { PasswordField } from '../../components/password-field/password-field';
 import { TextField } from '../../components/text-field/text-field';
 import { parseApiError } from '../../core/api/api-error';
@@ -21,16 +20,7 @@ interface LoginPageState {
 
 @Component({
   selector: 'app-login',
-  imports: [
-    ReactiveFormsModule,
-    RouterLink,
-    Alert,
-    Button,
-    GlassCard,
-    Logo,
-    PasswordField,
-    TextField,
-  ],
+  imports: [ReactiveFormsModule, RouterLink, Alert, Button, AuthCard, PasswordField, TextField],
   templateUrl: './login.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

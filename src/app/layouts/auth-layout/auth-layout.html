@@ -1,22 +1,35 @@
-<div class="relative flex min-h-svh flex-col overflow-hidden">
+<!--
+  Telas de autenticação: apresentação do produto de um lado e o formulário do outro.
+  No celular, a apresentação (compacta) fica em cima e o formulário embaixo.
+  A classe auth-dark (botão sol/lua) troca as cores do lado do formulário para o tema escuro.
+-->
+<div
+  class="auth-theme relative flex min-h-svh flex-col bg-paper text-ink lg:flex-row"
+  [class.auth-dark]="theme.scheme() === 'dark'"
+>
   <a
     href="#main-content"
-    class="sr-only z-50 rounded-lg bg-white px-4 py-2 font-semibold text-night focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
+    class="sr-only z-50 rounded-lg bg-brand px-4 py-2 font-semibold text-white focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
   >
     Pular para o conteúdo
   </a>
 
-  <app-aurora-background />
+  <app-auth-showcase class="lg:min-h-svh lg:w-[46%]" />
 
-  <main
-    id="main-content"
-    tabindex="-1"
-    class="focus:outline-none relative z-10 flex flex-1 items-center justify-center px-4 py-12"
-  >
-    <router-outlet />
-  </main>
+  <!-- Botão de tema no canto superior direito da tela -->
+  <app-theme-toggle class="absolute top-4 right-4 z-20 sm:top-6 sm:right-6" />
 
-  <footer class="relative z-10 px-6 pb-4 text-center text-sm text-white/90 sm:text-right">
-    Direitos autorais Deivid Beise {{ year }}
-  </footer>
+  <div class="flex flex-1 flex-col">
+    <main
+      id="main-content"
+      tabindex="-1"
+      class="flex flex-1 items-start justify-center px-4 py-6 focus:outline-none sm:py-12 lg:items-center"
+    >
+      <router-outlet />
+    </main>
+
+    <footer class="px-6 pb-4 text-center text-sm text-ink-muted lg:text-right">
+      Direitos autorais Deivid Beise {{ year }}
+    </footer>
+  </div>
 </div>

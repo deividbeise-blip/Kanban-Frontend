@@ -33,7 +33,50 @@
   --color-col-doing: #03179a;
   --color-col-revision: #001cd4;
   --color-col-done: #154fff;
+
+  /*
+   * Telas de autenticação (tema claro "oceano"): painel azul-marinho com a apresentação,
+   * área clara com o card branco do formulário e azul como cor de ação.
+   * Contraste (WCAG): ink/branco 17.9:1, ink-muted/branco 7.6:1, branco/brand 5.2:1,
+   * brand-strong/branco 6.7:1.
+   */
+  --color-brand: #2563eb;
+  --color-brand-strong: #1d4ed8;
+  --color-brand-deep: #0b1e4a;
+  --color-brand-soft: #dbeafe;
+  --color-paper: #f1f5f9;
+  --color-ink: #0f172a;
+  --color-ink-muted: #475569;
+  --color-line: #cbd5e1;
+  /* Fundo do card e dos campos, e cor do placeholder (trocam no tema escuro) */
+  --color-surface: #ffffff;
+  --color-auth-field: #ffffff;
+  --color-placeholder: #64748b;
+  --color-sun: #f59e0b;
+  --color-mint: #10b981;
+  --color-rose: #f43f5e;
 }
+
+/*
+ * Tema escuro das telas de autenticação (botão sol/lua no canto superior direito).
+ * As classes do Tailwind usam var(--color-x), então basta redefinir as variáveis do lado
+ * do formulário. O painel azul da esquerda não usa nenhuma delas e fica igual.
+ * Contraste (WCAG) no escuro: ink/surface 14.1:1, ink-muted/surface 6.8:1,
+ * links (brand-strong)/surface 9.6:1, placeholder/campo 6.4:1.
+ */
+.auth-dark {
+  --color-paper: #070d1c;
+  --color-surface: #111a2e;
+  --color-auth-field: #0b1323;
+  --color-placeholder: #8b98ad;
+  --color-ink: #e2e8f0;
+  --color-ink-muted: #94a3b8;
+  --color-line: #2a3650;
+  --color-brand-strong: #93c5fd;
+}
+
+/* Variante para os poucos ajustes que não são tokens: auth-dark:bg-rose-950/40 etc. */
+@custom-variant auth-dark (&:where(.auth-dark, .auth-dark *));
 
 @layer base {
   html {
@@ -55,6 +98,11 @@
   @apply rounded font-semibold text-neon-cyan underline-offset-4 hover:underline;
 }
 
+/* Link das telas de autenticação (tema claro) */
+@utility link-brand {
+  @apply rounded font-semibold text-brand-strong underline-offset-4 hover:underline;
+}
+
 /*
  * Drag and drop do board (Angular CDK). O "preview" (card que segue o mouse) é
  * colocado direto no <body>, por isso estes estilos são globais.
@@ -69,6 +117,34 @@
 .cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder) {
   transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
 }
+/*
+ * Lista de cards de cada coluna do board: altura fixa (cabem ~4 cards) e rolagem vertical
+ * própria. min(..., 70svh) evita que a coluna fique mais alta que a tela em celulares baixos.
+ */
+.board-dropzone {
+  height: min(30rem, 70svh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  /* Barra discreta, combinando com as colunas azuis (Firefox e Chrome 121+) */
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.3) transparent;
+}
+/* Safari e Chrome antigos */
+.board-dropzone::-webkit-scrollbar {
+  width: 8px;
+}
+.board-dropzone::-webkit-scrollbar-track {
+  background: transparent;
+}
+.board-dropzone::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.3);
+}
+.board-dropzone::-webkit-scrollbar-thumb:hover {
+  background: rgb(255 255 255 / 0.5);
+}
+
 /* Colunas que aceitam o card ficam destacadas enquanto ele é arrastado */
 .board-dropzone.cdk-drop-list-receiving,
 .board-dropzone.cdk-drop-list-dragging {
@@ -84,4 +160,15 @@
   .cdk-drag-preview {
     @apply rotate-0;
   }
+}
+
+/* Tema claro das telas de autenticação: foco visível em azul (o ciano some no branco) */
+.auth-theme {
+  color-scheme: light;
+}
+.auth-dark {
+  color-scheme: dark;
+}
+.auth-theme :focus-visible {
+  outline-color: var(--color-brand-strong);
 }
