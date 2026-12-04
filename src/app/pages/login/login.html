@@ -35,11 +35,7 @@
     <button appButton variant="primary" type="submit" block [loading]="loading()">Entrar</button>
   </form>
 
-  <!--
-    Espaço reservado para o futuro botão "Entrar com Google" (ainda não implementado).
-    Quando existir, entra aqui com um separador "ou" acima dele.
-  -->
-  <div data-slot="social-sign-in"></div>
+  <app-google-sign-in text="signin_with" />
 
   <p class="mt-6 text-center text-sm text-ink-muted">
     Ainda não tem conta?

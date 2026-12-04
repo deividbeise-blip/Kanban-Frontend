@@ -54,13 +54,29 @@ if (url.protocol === 'http:' && !isLocal) {
 // Sem barra no final: os services montam `${apiUrl}/auth/login`.
 const apiUrl = url.href.replace(/\/+$/, '');
 
+// Google Sign-In: OAuth 2.0 Web client ID (public identifier, not a secret).
+// Optional: without it the "Sign in with Google" button is simply not shown.
+const googleClientId = process.env.GOOGLE_CLIENT_ID?.trim() ?? '';
+if (!googleClientId) {
+  console.warn(
+    '[set-env] Warning: GOOGLE_CLIENT_ID is not set. The Google sign-in button will be hidden.',
+  );
+} else if (!/^[\w-]+\.apps\.googleusercontent\.com$/.test(googleClientId)) {
+  fail(
+    `GOOGLE_CLIENT_ID does not look like a Google OAuth client ID: "${googleClientId}". ` +
+      'Expected something like 1234567890-abc.apps.googleusercontent.com.',
+  );
+}
+
 const content = `// ARQUIVO GERADO por scripts/set-env.mjs a partir de API_URL. Não edite nem versione.
 export const environment = {
   production: true,
   apiUrl: ${JSON.stringify(apiUrl)},
+  googleClientId: ${JSON.stringify(googleClientId)},
 };
 `;
 
 mkdirSync(dirname(OUTPUT), { recursive: true });
 writeFileSync(OUTPUT, content, 'utf8');
 console.log(`[set-env] environment.production.ts gerado com apiUrl = ${apiUrl}`);
+console.log(`[set-env] googleClientId = ${googleClientId || '(empty: Google sign-in disabled)'}`);

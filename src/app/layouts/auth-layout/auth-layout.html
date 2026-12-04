@@ -23,13 +23,19 @@
     <main
       id="main-content"
       tabindex="-1"
-      class="flex flex-1 items-start justify-center px-4 py-6 focus:outline-none sm:py-12 lg:items-center"
+      class="flex flex-1 items-start justify-center px-4 py-6 focus:outline-none sm:py-12 lg:items-center lg:py-24"
     >
       <router-outlet />
     </main>
 
     <footer class="px-6 pb-4 text-center text-sm text-ink-muted lg:text-right">
       Direitos autorais Deivid Beise {{ year }}
+      @if (showPrivacyLink()) {
+        <span aria-hidden="true" class="mx-1.5">·</span>
+        <a routerLink="/privacy" class="underline-offset-4 hover:text-ink hover:underline">
+          Privacidade
+        </a>
+      }
     </footer>
   </div>
 </div>
