@@ -69,6 +69,15 @@ export class AuthService {
     await this.startSession(response);
   }
 
+  /**
+   * Signs in with the ID token returned by Google. The backend answers like a completed
+   * login (no 2FA), so the session starts exactly as after verifyTwoFactor().
+   */
+  async loginWithGoogle(idToken: string): Promise<void> {
+    const response = await firstValueFrom(this.authApi.google({ idToken }));
+    await this.startSession(response);
+  }
+
   /** Não existe logout no servidor: basta descartar os tokens. */
   logout(): void {
     this.tokens.clear();

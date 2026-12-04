@@ -87,6 +87,25 @@ Em **Settings > Environment Variables**, crie:
 de mudá-la, faça um **Redeploy** para valer. Não é segredo (vai no JavaScript público do app),
 então não coloque nela tokens ou senhas.
 
+### Variável de ambiente `GOOGLE_CLIENT_ID` (login com Google)
+
+| Nome               | Valor (exemplo)                                | Ambientes            |
+| ------------------ | ---------------------------------------------- | -------------------- |
+| `GOOGLE_CLIENT_ID` | `1234567890-abc123.apps.googleusercontent.com` | Production e Preview |
+
+É o **ID do cliente OAuth 2.0 do tipo "Aplicativo da Web"** criado no Google Cloud Console
+(APIs e serviços > Credenciais). Também é lido no build (`scripts/set-env.mjs`) e não é segredo.
+Sem ela, o build continua funcionando e o botão "Fazer login com o Google" simplesmente não aparece;
+com um valor em formato inválido, o build falha. Depois de criar ou mudar, faça um **Redeploy**.
+
+No mesmo cliente OAuth, em **Origens JavaScript autorizadas**, adicione o domínio da Vercel
+(ex.: `https://kanban.vercel.app`) e, para testar localmente, `http://localhost:5173` e
+`http://localhost`. O backend precisa validar o token com esse mesmo Client ID.
+
+Para testar o login com Google localmente: o `ng serve` usa `environment.development.ts`, que vem
+com o Google desligado. Gere um build de produção com as duas variáveis e sirva com `npx serve -s`
+(seção abaixo), adicionando `GOOGLE_CLIENT_ID=...` antes do comando de build.
+
 ### O que o backend precisa liberar
 
 O front e o backend ficam em domínios diferentes, então no backend (Render/Railway):

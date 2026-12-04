@@ -1,0 +1,86 @@
+<app-auth-card class="!max-w-2xl">
+  <article class="space-y-6 text-sm leading-relaxed text-ink-muted sm:text-base">
+    <header>
+      <h1 class="text-2xl font-semibold text-ink">Política de Privacidade</h1>
+      <p class="mt-1 text-sm">Última atualização: 4 de dezembro de 2026</p>
+    </header>
+
+    <p>
+      O Kanban é um organizador de tarefas para equipes. Esta página explica, de forma simples,
+      quais dados o Kanban usa e o que é feito com eles.
+    </p>
+
+    <section aria-labelledby="privacy-collected">
+      <h2 id="privacy-collected" class="mb-2 text-lg font-semibold text-ink">
+        Quais dados coletamos
+      </h2>
+      <ul class="list-disc space-y-1 pl-5">
+        <li>
+          <strong class="text-ink">Cadastro com e-mail e senha:</strong> seu nome, seu e-mail e sua
+          senha. A senha é guardada apenas como hash (embaralhada de forma irreversível), nunca como
+          texto.
+        </li>
+        <li>
+          <strong class="text-ink">Login com Google:</strong> nome, e-mail e foto de perfil da sua
+          conta Google. O Kanban não recebe a sua senha do Google.
+        </li>
+        <li>
+          <strong class="text-ink">Uso do app:</strong> as equipes, membros, convites, tarefas e
+          notificações que você cria ou recebe, além de informações necessárias para o funcionamento
+          da conta, como a data do último acesso.
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="privacy-usage">
+      <h2 id="privacy-usage" class="mb-2 text-lg font-semibold text-ink">Para que usamos</h2>
+      <p>
+        Somente para o app funcionar: criar e identificar a sua conta, permitir o login (inclusive a
+        verificação em duas etapas), mostrar as suas equipes e tarefas e enviar os e-mails do
+        próprio Kanban, como o código de verificação e o link para redefinir a senha. Os dados não
+        são usados para publicidade.
+      </p>
+    </section>
+
+    <section aria-labelledby="privacy-storage">
+      <h2 id="privacy-storage" class="mb-2 text-lg font-semibold text-ink">Onde ficam guardados</h2>
+      <ul class="list-disc space-y-1 pl-5">
+        <li>O servidor (back-end) do Kanban roda no <strong class="text-ink">Render</strong>.</li>
+        <li>
+          Os dados ficam em um banco de dados PostgreSQL no
+          <strong class="text-ink">Neon</strong>.
+        </li>
+        <li>Os e-mails são enviados pelo <strong class="text-ink">Brevo</strong>.</li>
+        <li>
+          No seu navegador ficam apenas o token da sua sessão e a sua preferência de tema (claro ou
+          escuro).
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="privacy-sharing">
+      <h2 id="privacy-sharing" class="mb-2 text-lg font-semibold text-ink">Compartilhamento</h2>
+      <p>
+        Seus dados <strong class="text-ink">não são vendidos nem compartilhados</strong> com
+        terceiros. Eles passam apenas pelos serviços listados acima, que o Kanban usa para
+        funcionar.
+      </p>
+    </section>
+
+    <section aria-labelledby="privacy-deletion">
+      <h2 id="privacy-deletion" class="mb-2 text-lg font-semibold text-ink">
+        Exclusão da conta e contato
+      </h2>
+      <p>
+        Para pedir a exclusão da sua conta e dos seus dados, ou para tirar qualquer dúvida, envie um
+        e-mail para
+        <a class="link-brand" [href]="deletionMailto">{{ contactEmail }}</a>
+        a partir do endereço de e-mail da sua conta.
+      </p>
+    </section>
+
+    <p class="border-t border-line pt-6 text-center">
+      <a routerLink="/login" class="link-brand">Voltar para o login</a>
+    </p>
+  </article>
+</app-auth-card>

@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { Alert } from '../../components/alert/alert';
 import { Button } from '../../components/button/button';
+import { GoogleSignIn } from '../../components/google-sign-in/google-sign-in';
 import { AuthCard } from '../../components/auth-card/auth-card';
 import { PasswordField } from '../../components/password-field/password-field';
 import { TextField } from '../../components/text-field/text-field';
@@ -20,7 +21,16 @@ type Field = 'name' | 'email' | 'password' | 'confirmPassword';
 
 @Component({
   selector: 'app-register',
-  imports: [ReactiveFormsModule, RouterLink, Alert, Button, AuthCard, PasswordField, TextField],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    Alert,
+    Button,
+    GoogleSignIn,
+    AuthCard,
+    PasswordField,
+    TextField,
+  ],
   templateUrl: './register.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -1,0 +1,47 @@
+@if (enabled) {
+  <div class="mt-6">
+    <div
+      class="flex items-center gap-3 text-xs tracking-wide text-ink-muted uppercase"
+      aria-hidden="true"
+    >
+      <span class="h-px flex-1 bg-line"></span>
+      ou
+      <span class="h-px flex-1 bg-line"></span>
+    </div>
+
+    @if (error()) {
+      <app-alert tone="light" kind="error" class="mt-4">
+        {{ error() }}
+        @if (loadFailed()) {
+          <button type="button" class="link-brand mt-1 block cursor-pointer" (click)="retry()">
+            Tentar de novo
+          </button>
+        }
+      </app-alert>
+    }
+
+    <div class="relative mt-4 flex min-h-11 items-center justify-center">
+      <!-- Google renders its official button inside this element -->
+      <div
+        #buttonHost
+        class="flex w-full justify-center"
+        data-testid="google-button"
+        [class.invisible]="signingIn()"
+      ></div>
+
+      @if (signingIn()) {
+        <app-spinner
+          class="absolute inset-0 text-brand"
+          [size]="22"
+          label="Entrando com Google..."
+        />
+      } @else if (!ready() && !loadFailed()) {
+        <app-spinner
+          class="absolute inset-0 text-ink-muted"
+          [size]="20"
+          label="Carregando login com Google..."
+        />
+      }
+    </div>
+  </div>
+}
