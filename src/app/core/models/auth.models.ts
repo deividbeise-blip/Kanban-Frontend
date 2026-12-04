@@ -21,6 +21,11 @@ export interface VerifyTwoFactorRequest {
   code: string;
 }
 
+/** Body of POST /auth/google: the ID token (JWT credential) returned by Google Identity Services. */
+export interface GoogleLoginRequest {
+  idToken: string;
+}
+
 export interface ResetPasswordRequest {
   token: string;
   newPassword: string;

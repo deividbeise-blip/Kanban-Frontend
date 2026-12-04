@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import {
   AuthResponse,
+  GoogleLoginRequest,
   LoginRequest,
   MessageResponse,
   ResetPasswordRequest,
@@ -22,6 +23,11 @@ export class AuthApi {
 
   verifyTwoFactor(body: VerifyTwoFactorRequest): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.base}/verify-2fa`, body);
+  }
+
+  /** Signs in with a Google ID token. Same response as the normal login, without a 2FA step. */
+  google(body: GoogleLoginRequest): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.base}/google`, body);
   }
 
   resendTwoFactor(email: string): Observable<MessageResponse> {

@@ -8,4 +8,6 @@
 export const environment = {
   production: false,
   apiUrl: '/api',
+  /** Google OAuth Web client ID; empty disables the Google sign-in button. */
+  googleClientId: '',
 };
