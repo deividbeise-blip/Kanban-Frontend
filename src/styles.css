@@ -92,6 +92,34 @@
 .cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder) {
   transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
 }
+/*
+ * Lista de cards de cada coluna do board: altura fixa (cabem ~4 cards) e rolagem vertical
+ * própria. min(..., 70svh) evita que a coluna fique mais alta que a tela em celulares baixos.
+ */
+.board-dropzone {
+  height: min(30rem, 70svh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  /* Barra discreta, combinando com as colunas azuis (Firefox e Chrome 121+) */
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.3) transparent;
+}
+/* Safari e Chrome antigos */
+.board-dropzone::-webkit-scrollbar {
+  width: 8px;
+}
+.board-dropzone::-webkit-scrollbar-track {
+  background: transparent;
+}
+.board-dropzone::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.3);
+}
+.board-dropzone::-webkit-scrollbar-thumb:hover {
+  background: rgb(255 255 255 / 0.5);
+}
+
 /* Colunas que aceitam o card ficam destacadas enquanto ele é arrastado */
 .board-dropzone.cdk-drop-list-receiving,
 .board-dropzone.cdk-drop-list-dragging {
