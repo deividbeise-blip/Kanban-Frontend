@@ -53,6 +53,12 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/reset-password/reset-password').then((m) => m.ResetPassword),
       },
+      // Public privacy policy (no guard: open for visitors and signed-in users)
+      {
+        path: 'privacy',
+        title: 'Política de Privacidade',
+        loadComponent: () => import('./pages/privacy/privacy').then((m) => m.Privacy),
+      },
     ],
   },
 
